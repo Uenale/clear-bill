@@ -318,7 +318,7 @@
             <button id="btnOpenCheckout" type="button" class="w-full py-3.5 px-6 rounded-full bg-ink hover:bg-sage-700 text-white font-semibold text-sm shadow-soft transition-colors">
               Unlock now · $9
             </button>
-            <p class="text-[11px] text-muted">Preview pricing · easy to adjust ($5–$19) before launch</p>
+            <p class="text-[11px] text-muted">Instant access after payment · one-time fee</p>
           </div>
         </div>
 
@@ -496,7 +496,7 @@
     <div class="bg-white rounded-[28px] shadow-float w-full max-w-sm p-6 sm:p-7 fade-up space-y-5">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-lg font-bold text-ink">Checkout preview</h3>
+          <h3 class="text-lg font-bold text-ink">Unlock Dispute Kit</h3>
           <p class="text-xs text-muted mt-0.5">ClearBill Dispute Kit · one-time</p>
         </div>
         <button id="btnCloseCheckout" type="button" class="w-8 h-8 rounded-full bg-canvas text-muted hover:text-ink flex items-center justify-center">
@@ -514,14 +514,11 @@
           <i data-lucide="lock" class="w-4 h-4"></i>
           Continue to Stripe Checkout
         </button>
-        <button id="btnSimCardPay" type="button" class="w-full py-2.5 rounded-full bg-canvas hover:bg-sage-50 text-ink font-medium flex items-center justify-center gap-2 transition-colors">
-          <i data-lucide="play" class="w-3.5 h-3.5 text-sage-600"></i>
-          Preview unlock (demo)
-        </button>
+
       </div>
 
       <p id="checkoutNote" class="text-[11px] text-muted text-center leading-relaxed">
-        Secured by Stripe Checkout (Card, Apple Pay, Google Pay). Use demo mode inside preview.
+        Secured by Stripe · Card, Apple Pay &amp; Google Pay
       </p>
     </div>
   </div>
@@ -1556,14 +1553,12 @@
           btn.disabled = false;
           btn.innerHTML = origHtml;
           if (window.lucide) lucide.createIcons();
-          note.textContent = 'Stripe endpoint is not active in this preview. Deploy the ZIP to Netlify with STRIPE_SECRET_KEY, or tap Preview unlock (demo).';
+          note.textContent = 'Could not reach Stripe Checkout. Make sure the site is deployed via GitHub with STRIPE_SECRET_KEY set in Netlify.';
           showToast('Deploy to Netlify to charge live via Stripe');
         }
       });
 
-      document.getElementById('btnSimCardPay').addEventListener('click', () => {
-        unlockDispute('Demo unlock active · dispute kit ready');
-      });
+
 
 
 
