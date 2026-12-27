@@ -1,15 +1,13 @@
-# ClearBill + Stripe Checkout (Netlify)
+# ClearBill (100% Free Static Build + SEO Pack)
 
-## İçerik
-- `index.html` — ClearBill ön yüz (OCR, grafik, itiraz metni, Stripe Checkout entegrasyonu)
-- `netlify/functions/create-checkout-session.js` — Güvenli Stripe Checkout oturumu oluşturur
-- `netlify/functions/verify-session.js` — Ödeme sonrası `session_id` doğrulaması yapar
-- `netlify.toml` & `package.json` — Netlify kurulum dosyaları
+Deploy directly to Netlify (drag & drop the ZIP/folder — no build step, no API keys, no server needed).
 
-## Kurulum Adımları
-1. Bu klasörü bir GitHub reposuna yükle ve **Netlify**'a bağla.
-2. Netlify → **Site configuration → Environment variables** bölümüne şu değişkenleri ekle:
-   - `STRIPE_SECRET_KEY` = Stripe Dashboard'dan `sk_test_...` (test için) veya `sk_live_...` (canlı için)
-   - `APP_URL` = sitenin canlı adresi (ör. `https://clearbill.netlify.app`)
-   - `DISPUTE_PRICE_CENTS` = opsiyonel kuruş cinsinden fiyat (varsayılan `900` yani **$9.00**)
-3. Yeniden deploy et. Kullanıcılar **Continue to Stripe Checkout** butonuna bastığında gerçek Stripe ödeme ekranına (Kart, Apple Pay, Google Pay) yönlendirilir ve ödeme onaylanınca **Dispute note** otomatik açılır.
+## Included files
+- `index.html` — Main ClearBill app (PDF/photo OCR, blur warning, duplicate detector, 4 dispute templates, Insured/Self-Pay toggle, EN/ES, local history, SEO metadata + JSON-LD + FAQ)
+- `guides/` — Guides hub + 5 SEO landing pages targeting high-intent US medical billing searches
+- `sitemap.xml` — All 7 URLs for Google Search Console
+- `robots.txt` — Search engine crawl rules
+- `og-image.png` — 1200×630 social preview card
+- `favicon.svg` — Rounded sage brand icon
+- `site.webmanifest` — Progressive Web App metadata
+- `netlify.toml` — Security headers and caching rules

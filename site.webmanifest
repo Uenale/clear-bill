@@ -1,0 +1,16 @@
+{
+  "name": "ClearBill \u2014 Free Medical Bill & EOB Translator",
+  "short_name": "ClearBill",
+  "description": "Free, private in-browser medical bill & EOB analyzer with PDF/photo OCR and duplicate charge detection.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f5",
+  "theme_color": "#1f836c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

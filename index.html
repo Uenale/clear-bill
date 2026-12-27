@@ -3,11 +3,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClearBill — Medical Bills &amp; EOBs, Explained</title>
+  <title>ClearBill — Free Medical Bill &amp; EOB Translator, Duplicate Charge Checker</title>
+  <meta name="description" content="Free, private in-browser tool to read US hospital bills and EOBs (PDF or photo OCR), spot duplicate charges, compare 2026 CMS Medicare rates, and draft dispute, Charity Care, or No Surprises Act emails." />
+  <meta name="keywords" content="free medical bill analyzer, hospital bill translator, duplicate charge checker, EOB explained, itemized bill dispute letter, No Surprises Act, Good Faith Estimate, Charity Care 501r, 2026 CMS Medicare prices, CPT code checker" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="ClearBill" />
+  <meta name="theme-color" content="#1f836c" />
+  <link rel="canonical" href="https://clearbillstl.netlify.app/" />
+  <link rel="alternate" hreflang="en" href="https://clearbillstl.netlify.app/" />
+  <link rel="alternate" hreflang="es" href="https://clearbillstl.netlify.app/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ClearBill" />
+  <meta property="og:title" content="ClearBill — Free Medical Bill &amp; EOB Translator" />
+  <meta property="og:description" content="Spot duplicate hospital charges, compare 2026 CMS Medicare rates, and generate free dispute emails right in your browser. Zero server uploads." />
+  <meta property="og:url" content="https://clearbillstl.netlify.app/" />
+  <meta property="og:image" content="https://clearbillstl.netlify.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ClearBill — Free Medical Bill &amp; EOB Translator" />
+  <meta name="twitter:description" content="Upload a medical bill or EOB (PDF/photo) privately in your browser to catch duplicates and draft free dispute emails." />
+  <meta name="twitter:image" content="https://clearbillstl.netlify.app/og-image.png" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ClearBill",
+        "url": "https://clearbillstl.netlify.app/",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Web Browser",
+        "inLanguage": ["en", "es"],
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free, privacy-first medical bill and EOB analyzer that runs OCR and PDF extraction directly in your browser, flags duplicate charges, compares against 2026 CMS Medicare rates, and drafts ready-to-send dispute letters.",
+        "featureList": [
+          "Direct PDF and multi-page scanned PDF OCR",
+          "Photo blur and readability warning",
+          "Automatic duplicate charge and unbundling detection",
+          "2026 CMS Medicare and commercial average CPT comparison",
+          "4 free email templates: Price Dispute, Itemized Bill, Charity Care, No Surprises Act",
+          "Insured / EOB and Uninsured / Self-Pay guidance",
+          "English and Spanish interface",
+          "100% client-side privacy with optional localStorage history"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "name": "ClearBill",
+        "url": "https://clearbillstl.netlify.app/",
+        "logo": "https://clearbillstl.netlify.app/favicon.svg"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is ClearBill really free and private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. ClearBill is 100% free with no account, paywall, or server uploads. PDFs and photos are processed completely inside your browser on your own device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I upload a PDF medical bill directly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Digital PDFs extract text directly across up to 6 pages while preserving table rows, and scanned image-only PDFs automatically run OCR across up to 4 pages."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I spot duplicate charges on a hospital bill?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Request an itemized statement (UB-04) with CPT/HCPCS codes and look for identical codes, dates, and dollar amounts billed more than once without Modifier 91 or 26/TC splits. ClearBill checks for these automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my hospital bill is higher than my Good Faith Estimate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you are uninsured or self-pay and your final bill is $400 or more above your Good Faith Estimate, you can use the federal No Surprises Act dispute process to challenge the bill."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is hospital Charity Care (IRS 501(r))?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nonprofit hospitals in the United States are legally required under IRS Section 501(r) to offer Financial Assistance (Charity Care) policies that can reduce or eliminate bills for eligible households."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -99,14 +213,21 @@
       </a>
 
       <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-muted">
-        <a href="#workspace" class="hover:text-ink transition-colors">Review</a>
-        <a href="#terms" class="hover:text-ink transition-colors">Glossary</a>
+        <a href="#workspace" data-i18n="navReview" class="hover:text-ink transition-colors">Review</a>
+        <a href="#terms" data-i18n="navGlossary" class="hover:text-ink transition-colors">Glossary</a>
+        <a href="./guides/" class="hover:text-ink transition-colors">Guides</a>
       </nav>
 
-      <button id="btnNavUpload" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-ink hover:bg-sage-700 text-white text-sm font-medium transition-colors">
-        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-        Upload bill
-      </button>
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center bg-canvas rounded-full p-0.5 text-xs font-semibold" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-full bg-white text-ink shadow-soft transition-all">EN</button>
+          <button type="button" data-lang="es" class="lang-btn px-2.5 py-1 rounded-full text-muted hover:text-ink transition-all">ES</button>
+        </div>
+        <button id="btnNavUpload" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-ink hover:bg-sage-700 text-white text-sm font-medium transition-colors">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <span data-i18n="navUpload">Upload bill</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -116,15 +237,15 @@
     <section id="heroSection" class="pt-12 sm:pt-20 pb-14 text-center space-y-6">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 text-sage-700 text-xs font-medium shadow-soft">
         <span class="w-1.5 h-1.5 rounded-full bg-sage-500"></span>
-        Private in-browser preview · 2026 CMS benchmarks
+        <span data-i18n="heroBadge">100% Free · Processed only on your device · 2026 CMS benchmarks</span>
       </div>
 
       <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.12] max-w-2xl mx-auto">
-        Understand your hospital bill in plain English.
+        <span data-i18n="heroTitle">Understand your hospital bill in plain English.</span>
       </h1>
 
       <p class="text-base sm:text-lg text-muted max-w-xl mx-auto leading-relaxed">
-        Drop in a medical bill or EOB to spot duplicates, compare against fair prices, and generate a ready-to-send dispute note.
+        <span data-i18n="heroSub">Drop in a medical bill or EOB to spot duplicates, compare against fair prices, and generate a ready-to-send dispute note.</span>
       </p>
 
       <!-- Soft Rounded Dropzone -->
@@ -133,22 +254,40 @@
         <div class="w-14 h-14 mx-auto rounded-full bg-sage-50 text-sage-600 flex items-center justify-center mb-4">
           <i data-lucide="cloud-upload" class="w-6 h-6"></i>
         </div>
-        <p class="font-semibold text-ink text-base">Drop your bill or EOB here</p>
-        <p class="text-sm text-muted mt-1">PDF, photo, or CSV · stays on your device</p>
+        <p data-i18n="dropTitle" class="font-semibold text-ink text-base">Drop your bill or EOB here</p>
+        <p data-i18n="dropSub" class="text-sm text-muted mt-1">PDF, photo, or CSV · stays on your device</p>
 
         <div class="mt-6 flex flex-wrap justify-center gap-2.5">
           <button id="btnSelectFile" type="button" class="px-5 py-2.5 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-sm font-medium transition-colors">
-            Choose file
+            <span data-i18n="btnChoose">Choose file</span>
           </button>
           <button type="button" data-demo="er" class="demo-btn px-5 py-2.5 rounded-full bg-canvas hover:bg-sage-50 text-ink text-sm font-medium transition-colors">
-            Try ER sample
+            <span data-i18n="btnDemoEr">Try ER sample</span>
           </button>
           <button type="button" data-demo="lab" class="demo-btn px-5 py-2.5 rounded-full bg-canvas hover:bg-sage-50 text-ink text-sm font-medium transition-colors">
-            Try lab sample
+            <span data-i18n="btnDemoLab">Try lab sample</span>
           </button>
         </div>
 
         <div id="uploadStatus" class="hidden mt-5 px-4 py-2 rounded-full bg-sage-50 text-sage-700 text-xs font-medium inline-flex items-center gap-2"></div>
+      </div>
+
+      <!-- Subtle Privacy Line -->
+      <div class="flex items-center justify-center gap-1.5 text-xs text-muted pt-1">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-sage-600"></i>
+        <span data-i18n="privacyNote">100% private · Nothing is uploaded to any server. Bills stay only in your browser.</span>
+      </div>
+
+      <!-- Local Recent Analyses (only shown when localStorage has items) -->
+      <div id="historySection" class="hidden max-w-xl mx-auto pt-4 text-left space-y-2.5 fade-up">
+        <div class="flex items-center justify-between px-2">
+          <span class="text-xs font-semibold text-muted flex items-center gap-1.5">
+            <i data-lucide="history" class="w-3.5 h-3.5"></i>
+            <span data-i18n="historyTitle">Recent analyses (saved on this device)</span>
+          </span>
+          <button id="btnClearHistory" type="button" class="text-xs font-medium text-muted hover:text-coral-600 transition-colors" data-i18n="historyClear">Clear all data</button>
+        </div>
+        <div id="historyList" class="space-y-2"></div>
       </div>
     </section>
 
@@ -160,7 +299,7 @@
         <div class="flex flex-wrap items-center gap-2.5 min-w-0">
           <button id="btnBackHome" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-sage-50 text-muted hover:text-ink text-xs font-medium shadow-soft transition-colors">
             <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-            New bill
+            <span data-i18n="btnNewBill">New bill</span>
           </button>
           <div class="min-w-0">
             <h2 id="scenarioTitle" class="text-xl sm:text-2xl font-bold text-ink tracking-tight truncate">ER Visit Sample</h2>
@@ -169,7 +308,7 @@
         </div>
         <button id="btnOpenAddModal" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-sage-50 text-ink text-xs sm:text-sm font-medium shadow-soft transition-colors shrink-0">
           <i data-lucide="plus" class="w-4 h-4 text-sage-600"></i>
-          Add charge
+          <span data-i18n="btnAddCharge">Add charge</span>
         </button>
       </div>
 
@@ -208,6 +347,16 @@
           <p id="ocrProgressPct" class="text-[11px] text-muted mt-1">Starting scan...</p>
         </div>
 
+        <div id="blurWarningBanner" class="hidden rounded-2xl bg-amberish-50 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex items-start gap-2.5 text-xs text-amberish-700 leading-relaxed">
+            <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+            <span id="blurWarningText">This photo looks a bit blurry — some numbers may be inaccurate. Retake in good light, flat on a table.</span>
+          </div>
+          <button id="btnRetakePhoto" type="button" class="self-start sm:self-auto shrink-0 px-3.5 py-1.5 rounded-full bg-white text-ink text-xs font-medium shadow-soft hover:bg-canvas transition-colors">
+            <span data-i18n="btnRetake">Retake photo</span>
+          </button>
+        </div>
+
         <div id="ocrRawWrap" class="hidden">
           <pre id="ocrRawText" class="script-box text-xs text-muted bg-canvas rounded-2xl p-3.5 max-h-36 overflow-auto"></pre>
         </div>
@@ -216,7 +365,7 @@
       <!-- 2 Clean Summary Cards -->
       <div class="grid grid-cols-2 gap-3.5">
         <div class="surface px-5 py-4 sm:px-6 sm:py-5">
-          <p class="text-xs font-medium text-muted">Total billed</p>
+          <p data-i18n="kpiBilledLabel" class="text-xs font-medium text-muted">Total billed</p>
           <p id="kpiBilled" class="mt-1 text-2xl sm:text-3xl font-bold text-ink tracking-tight tabular-nums">$0</p>
           <p id="kpiItemCount" class="mt-0.5 text-xs text-muted">0 items</p>
           <span id="kpiBenchmark" class="hidden">$0</span>
@@ -224,32 +373,49 @@
         </div>
 
         <div class="rounded-[28px] px-5 py-4 sm:px-6 sm:py-5 bg-sage-600 text-white shadow-soft">
-          <p class="text-xs font-medium text-sage-100">Estimated savings</p>
+          <p data-i18n="kpiSavingsLabel" class="text-xs font-medium text-sage-100">Estimated savings</p>
           <p id="kpiSavings" class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight tabular-nums">$0</p>
           <p id="kpiSavingsSub" class="mt-0.5 text-xs text-sage-100">Selected to dispute</p>
         </div>
       </div>
 
+      <!-- Insured vs. Self-Pay Toggle + Concise Tip -->
+      <div class="surface px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="inline-flex bg-canvas rounded-full p-1 shrink-0 self-start">
+          <button type="button" data-coverage="insured" class="cov-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-ink shadow-soft transition-all" data-i18n="covInsured">Insured / EOB</button>
+          <button type="button" data-coverage="selfpay" class="cov-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-muted hover:text-ink transition-all" data-i18n="covSelfPay">Uninsured / Self-Pay</button>
+        </div>
+        <p id="coverageTipText" class="text-xs text-muted leading-relaxed flex-1"></p>
+      </div>
+
+      <!-- Duplicate Charge Alert Banner (shown automatically when duplicates exist) -->
+      <div id="duplicateAlertBanner" class="hidden rounded-[22px] bg-coral-50 px-4 py-3 sm:px-5 flex flex-wrap items-center justify-between gap-2.5 fade-up">
+        <div class="flex items-center gap-2 text-xs sm:text-sm text-coral-600 font-medium">
+          <i data-lucide="copy-x" class="w-4 h-4 shrink-0"></i>
+          <span id="duplicateAlertText"></span>
+        </div>
+        <button id="btnViewDuplicates" type="button" class="px-3.5 py-1.5 rounded-full bg-white text-coral-600 text-xs font-semibold shadow-soft hover:bg-coral-100/50 transition-colors" data-i18n="btnReviewDup">Review duplicates</button>
+      </div>
+
       <!-- Soft Pill Tabs -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div class="inline-flex bg-white/85 rounded-full p-1.5 shadow-soft" role="tablist">
           <button type="button" data-tab="items" class="tab-btn px-5 py-2 rounded-full text-sm font-medium transition-all bg-ink text-white">
-            Charges
+            <span data-i18n="tabCharges">Charges</span>
           </button>
           <button type="button" data-tab="chart" class="tab-btn px-5 py-2 rounded-full text-sm font-medium transition-all text-muted hover:text-ink">
-            Compare
+            <span data-i18n="tabCompare">Compare</span>
           </button>
-          <button type="button" data-tab="dispute" class="tab-btn px-5 py-2 rounded-full text-sm font-medium transition-all text-muted hover:text-ink inline-flex items-center gap-1.5">
-            <span>Dispute note</span>
-            <i id="disputeTabLock" data-lucide="lock" class="w-3.5 h-3.5 opacity-70"></i>
+          <button type="button" data-tab="dispute" class="tab-btn px-5 py-2 rounded-full text-sm font-medium transition-all text-muted hover:text-ink">
+            <span data-i18n="tabDispute">Dispute note</span>
           </button>
         </div>
 
         <div id="filterBar" class="inline-flex items-center gap-1.5 flex-wrap">
-          <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-sage-600 text-white transition-colors">All</button>
-          <button type="button" data-filter="duplicate" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 text-muted hover:text-ink transition-colors">Duplicates</button>
-          <button type="button" data-filter="overpriced" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 text-muted hover:text-ink transition-colors">High</button>
-          <button type="button" data-filter="normal" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 text-muted hover:text-ink transition-colors">Fair</button>
+          <button type="button" data-filter="all" data-i18n="fltAll" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-sage-600 text-white transition-colors">All</button>
+          <button type="button" data-filter="duplicate" data-i18n="fltDup" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 text-muted hover:text-ink transition-colors">Duplicates</button>
+          <button type="button" data-filter="overpriced" data-i18n="fltHigh" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 text-muted hover:text-ink transition-colors">High</button>
+          <button type="button" data-filter="normal" data-i18n="fltFair" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 text-muted hover:text-ink transition-colors">Fair</button>
         </div>
       </div>
 
@@ -291,41 +457,11 @@
         </div>
       </div>
 
-      <!-- Tab 3: Calm Dispute Builder (Freemium Unlock) -->
-      <div id="panel-dispute" class="tab-panel hidden surface p-6 sm:p-8 fade-up relative overflow-hidden">
-        <!-- Soft Paywall Card (shown when locked) -->
-        <div id="disputePaywall" class="max-w-md mx-auto py-6 text-center space-y-5">
-          <div class="w-12 h-12 mx-auto rounded-full bg-sage-50 text-sage-600 flex items-center justify-center">
-            <i data-lucide="sparkles" class="w-5 h-5"></i>
-          </div>
-          <div class="space-y-1.5">
-            <p id="paywallSavingsTag" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-50 text-sage-700 text-xs font-semibold">
-              Est. $0 in potential savings
-            </p>
-            <h3 class="text-2xl font-bold text-ink tracking-tight">Unlock your dispute kit</h3>
-            <p class="text-sm text-muted leading-relaxed">
-              Get a ready-to-send email &amp; phone script with your exact CPT codes and 2026 fair-price benchmarks.
-            </p>
-          </div>
-
-          <div class="rounded-3xl bg-canvas p-5 text-left space-y-2.5 text-sm text-ink">
-            <div class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-sage-600 shrink-0"></i><span>Pre-filled dispute email &amp; phone script</span></div>
-            <div class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-sage-600 shrink-0"></i><span>One-tap Mail, Gmail, and Outlook launch</span></div>
-            <div class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-sage-600 shrink-0"></i><span>No subscription · one-time per bill</span></div>
-          </div>
-
-          <div class="space-y-2.5 pt-1">
-            <button id="btnOpenCheckout" type="button" class="w-full py-3.5 px-6 rounded-full bg-ink hover:bg-sage-700 text-white font-semibold text-sm shadow-soft transition-colors">
-              Unlock now · $9
-            </button>
-            <p class="text-[11px] text-muted">Instant access after payment · one-time fee</p>
-          </div>
-        </div>
-
-        <div id="disputeUnlockedContent" class="hidden">
+      <!-- Tab 3: Calm Dispute Builder (100% Free) -->
+      <div id="panel-dispute" class="tab-panel hidden surface p-6 sm:p-8 fade-up">
         <div class="grid lg:grid-cols-12 gap-8">
           <div class="lg:col-span-4 space-y-4">
-            <h3 class="text-lg font-bold text-ink">Your details</h3>
+            <h3 data-i18n="yourDetails" class="text-lg font-bold text-ink">Your details</h3>
             <div class="space-y-3 text-sm">
               <input id="inpName" type="text" placeholder="Full name" value="Alex Morgan" class="w-full px-4 py-2.5 rounded-2xl bg-canvas text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-sage-200" />
               <input id="inpHospital" type="text" placeholder="Hospital name" value="St. Luke's Regional Hospital" class="w-full px-4 py-2.5 rounded-2xl bg-canvas text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-sage-200" />
@@ -334,14 +470,21 @@
               <input id="inpDate" type="text" placeholder="Date of service" value="10/14/2026" class="w-full px-4 py-2.5 rounded-2xl bg-canvas text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-sage-200" />
               <input id="inpInsurer" type="text" placeholder="Insurance plan" value="Blue Cross Blue Shield PPO" class="w-full px-4 py-2.5 rounded-2xl bg-canvas text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-sage-200" />
               <select id="selTone" class="w-full px-4 py-2.5 rounded-2xl bg-canvas text-ink focus:outline-none focus:ring-2 focus:ring-sage-200">
-                <option value="formal">Formal dispute &amp; fair-price review</option>
-                <option value="itemized">Request itemized bill first</option>
-                <option value="financial">Ask for prompt-pay / discount</option>
+                <option value="formal">Fair-price &amp; duplicate dispute</option>
+                <option value="itemized">Request itemized bill (UB-04)</option>
+                <option value="financial">Charity Care / Financial Assistance</option>
+                <option value="nsa">No Surprises Act / Good Faith Estimate</option>
               </select>
             </div>
           </div>
 
           <div class="lg:col-span-8 flex flex-col gap-4">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-tone="formal" class="tone-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-sage-600 text-white transition-colors" data-i18n="tplFormal">Price dispute</button>
+              <button type="button" data-tone="itemized" class="tone-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-canvas text-muted hover:text-ink transition-colors" data-i18n="tplItemized">Itemized bill</button>
+              <button type="button" data-tone="financial" class="tone-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-canvas text-muted hover:text-ink transition-colors" data-i18n="tplCharity">Charity care</button>
+              <button type="button" data-tone="nsa" class="tone-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-canvas text-muted hover:text-ink transition-colors" data-i18n="tplNsa">No Surprises Act</button>
+            </div>
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="inline-flex rounded-full bg-canvas p-1">
                 <button type="button" data-dtype="email" class="dtype-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white text-ink shadow-soft transition-all">Email</button>
@@ -350,15 +493,15 @@
               <div class="flex flex-wrap items-center gap-2">
                 <button id="btnSendEmail" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink hover:bg-sage-700 text-white text-xs font-medium transition-colors">
                   <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                  Send email
+                  <span data-i18n="btnSendEmail">Send email</span>
                 </button>
                 <button id="btnCopyScript" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-xs font-medium transition-colors">
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                  Copy
+                  <span data-i18n="btnCopy">Copy</span>
                 </button>
                 <button id="btnDownloadScript" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-canvas hover:bg-sage-50 text-ink text-xs font-medium transition-colors">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                  Download
+                  <span data-i18n="btnDownload">Download</span>
                 </button>
               </div>
             </div>
@@ -369,7 +512,6 @@
             <p class="text-xs text-muted px-1">Tip: Always ask for the representative's name and a reference number when calling billing.</p>
           </div>
         </div>
-        </div>
       </div>
     </section>
 
@@ -377,8 +519,8 @@
     <section id="terms" class="pt-16 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-1">
         <div>
-          <h2 class="text-2xl font-bold text-ink tracking-tight">Key terms, simplified</h2>
-          <p class="text-sm text-muted mt-1">Common words on US bills and EOBs without the jargon.</p>
+          <h2 data-i18n="glossaryTitle" class="text-2xl font-bold text-ink tracking-tight">Key terms, simplified</h2>
+          <p data-i18n="glossarySub" class="text-sm text-muted mt-1">Common words on US bills and EOBs without the jargon.</p>
         </div>
         <div class="relative w-full sm:w-64">
           <i data-lucide="search" class="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2"></i>
@@ -386,12 +528,94 @@
         </div>
       </div>
       <div id="glossaryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Free Guides Hub (internal SEO links) -->
+      <div class="pt-10 space-y-4">
+        <div class="flex items-end justify-between gap-4 px-1">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-ink tracking-tight">Free medical bill guides</h2>
+            <p class="text-sm text-muted mt-1">Step-by-step US hospital billing guides and dispute templates.</p>
+          </div>
+          <a href="./guides/" class="text-sm font-medium text-sage-700 hover:underline shrink-0">View all</a>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+          <a href="./guides/duplicate-hospital-bill-charges.html" class="item-card p-5 block">
+            <h3 class="font-semibold text-ink">How to spot duplicate charges</h3>
+            <p class="mt-1.5 text-muted leading-relaxed">Catch repeated CPT codes, Modifier 91 errors, and unbundled labs before paying.</p>
+          </a>
+          <a href="./guides/how-to-read-an-eob.html" class="item-card p-5 block">
+            <h3 class="font-semibold text-ink">How to read an EOB</h3>
+            <p class="mt-1.5 text-muted leading-relaxed">Understand Allowed Amount, Deductible, Coinsurance, and why an EOB is not a bill.</p>
+          </a>
+          <a href="./guides/itemized-bill-dispute-letter.html" class="item-card p-5 block">
+            <h3 class="font-semibold text-ink">Itemized bill dispute template</h3>
+            <p class="mt-1.5 text-muted leading-relaxed">Free copy-paste email to request a UB-04 itemized bill and pause collections.</p>
+          </a>
+          <a href="./guides/no-surprises-act-good-faith-estimate.html" class="item-card p-5 block">
+            <h3 class="font-semibold text-ink">No Surprises Act &amp; $400+ rule</h3>
+            <p class="mt-1.5 text-muted leading-relaxed">Federal protections for ER visits and uninsured Good Faith Estimate disputes.</p>
+          </a>
+          <a href="./guides/charity-care-financial-assistance.html" class="item-card p-5 block">
+            <h3 class="font-semibold text-ink">Charity Care (IRS 501(r))</h3>
+            <p class="mt-1.5 text-muted leading-relaxed">How nonprofit hospital financial assistance can cut or eliminate eligible bills.</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Visible FAQ matching FAQPage JSON-LD -->
+      <div class="pt-10 space-y-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-ink tracking-tight px-1">Frequently asked questions</h2>
+        <div class="space-y-3">
+          <details class="surface px-5 py-4 text-sm group">
+            <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between gap-2">
+              Is ClearBill really free and private?
+              <span class="text-muted group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-2.5 text-muted leading-relaxed">Yes. ClearBill is 100% free with no account, paywall, or server uploads. PDFs and photos are processed completely inside your browser on your own device.</p>
+          </details>
+          <details class="surface px-5 py-4 text-sm group">
+            <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between gap-2">
+              Can I upload a PDF medical bill directly?
+              <span class="text-muted group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-2.5 text-muted leading-relaxed">Yes. Digital PDFs extract text directly across up to 6 pages while preserving table rows, and scanned image-only PDFs automatically run OCR across up to 4 pages.</p>
+          </details>
+          <details class="surface px-5 py-4 text-sm group">
+            <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between gap-2">
+              How do I spot duplicate charges on a hospital bill?
+              <span class="text-muted group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-2.5 text-muted leading-relaxed">Request an itemized statement (UB-04) with CPT/HCPCS codes and look for identical codes, dates, and dollar amounts billed more than once without Modifier 91 or 26/TC splits. ClearBill checks for these automatically.</p>
+          </details>
+          <details class="surface px-5 py-4 text-sm group">
+            <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between gap-2">
+              What if my hospital bill is higher than my Good Faith Estimate?
+              <span class="text-muted group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-2.5 text-muted leading-relaxed">If you are uninsured or self-pay and your final bill is $400 or more above your Good Faith Estimate, you can use the federal No Surprises Act dispute process to challenge the bill.</p>
+          </details>
+          <details class="surface px-5 py-4 text-sm group">
+            <summary class="font-semibold text-ink cursor-pointer list-none flex items-center justify-between gap-2">
+              What is hospital Charity Care (IRS 501(r))?
+              <span class="text-muted group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-2.5 text-muted leading-relaxed">Nonprofit hospitals in the United States are legally required under IRS Section 501(r) to offer Financial Assistance (Charity Care) policies that can reduce or eliminate bills for eligible households.</p>
+          </details>
+        </div>
+      </div>
     </section>
 
     <!-- Gentle Footer -->
     <footer class="pt-16 pb-4 text-center text-xs text-muted space-y-1">
       <p>Benchmarks use 2026 CMS Medicare fee schedules and published commercial averages (BCBS, UHC, Aetna, Cigna).</p>
       <p>ClearBill is informational only and not legal, medical, or billing advice.</p>
+      <p class="pt-2 flex flex-wrap items-center justify-center gap-4 text-xs">
+        <a href="./guides/" class="hover:text-ink transition-colors">Guides</a>
+        <a href="./guides/duplicate-hospital-bill-charges.html" class="hover:text-ink transition-colors">Duplicate Charges</a>
+        <a href="./guides/how-to-read-an-eob.html" class="hover:text-ink transition-colors">EOB Guide</a>
+        <a href="./guides/no-surprises-act-good-faith-estimate.html" class="hover:text-ink transition-colors">No Surprises Act</a>
+        <a href="./sitemap.xml" class="hover:text-ink transition-colors">Sitemap</a>
+      </p>
     </footer>
   </main>
 
@@ -407,11 +631,22 @@
       <form id="addItemForm" class="space-y-3.5 text-sm">
         <input id="modCpt" type="text" list="cptList" placeholder="CPT code (e.g. 85025)" required class="w-full px-4 py-2.5 rounded-2xl bg-canvas focus:outline-none focus:ring-2 focus:ring-sage-200" />
         <datalist id="cptList">
+          <option value="99283">ER Visit, Level 3</option>
           <option value="99284">ER Visit, Level 4</option>
+          <option value="99285">ER Visit, Level 5</option>
+          <option value="99213">Office Visit, Low</option>
+          <option value="99214">Office Visit, Moderate</option>
           <option value="85025">Complete Blood Count (CBC)</option>
+          <option value="85027">CBC without Diff</option>
           <option value="80053">Comprehensive Metabolic Panel</option>
+          <option value="81003">Urinalysis, Automated</option>
+          <option value="81025">Urine Pregnancy Test</option>
           <option value="71046">Chest X-Ray, 2 Views</option>
+          <option value="70450">CT Head/Brain (No Contrast)</option>
+          <option value="93000">EKG / ECG (12-Lead)</option>
           <option value="96374">IV Push, Initial Drug</option>
+          <option value="96375">IV Push, Each Addl Drug</option>
+          <option value="96361">IV Hydration, Each Addl Hr</option>
         </datalist>
         <input id="modTitle" type="text" placeholder="Plain-English description" required class="w-full px-4 py-2.5 rounded-2xl bg-canvas focus:outline-none focus:ring-2 focus:ring-sage-200" />
         <div class="grid grid-cols-2 gap-3">
@@ -491,38 +726,6 @@
     </div>
   </div>
 
-  <!-- Soft Rounded Checkout Preview Modal -->
-  <div id="checkoutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/35 backdrop-blur-sm">
-    <div class="bg-white rounded-[28px] shadow-float w-full max-w-sm p-6 sm:p-7 fade-up space-y-5">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-lg font-bold text-ink">Unlock Dispute Kit</h3>
-          <p class="text-xs text-muted mt-0.5">ClearBill Dispute Kit · one-time</p>
-        </div>
-        <button id="btnCloseCheckout" type="button" class="w-8 h-8 rounded-full bg-canvas text-muted hover:text-ink flex items-center justify-center">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <div class="rounded-2xl bg-canvas p-4 flex items-center justify-between">
-        <span class="text-sm text-muted">Due today</span>
-        <span class="text-2xl font-bold text-ink tabular-nums">$9.00</span>
-      </div>
-
-      <div class="space-y-2.5 text-sm">
-        <button id="btnStripeCheckout" type="button" class="w-full py-3 rounded-full bg-ink hover:bg-sage-700 text-white font-semibold flex items-center justify-center gap-2 transition-colors">
-          <i data-lucide="lock" class="w-4 h-4"></i>
-          Continue to Stripe Checkout
-        </button>
-
-      </div>
-
-      <p id="checkoutNote" class="text-[11px] text-muted text-center leading-relaxed">
-        Secured by Stripe · Card, Apple Pay &amp; Google Pay
-      </p>
-    </div>
-  </div>
-
   <!-- Soft Pill Toast -->
   <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-ink text-white text-sm font-medium shadow-float flex items-center gap-2 fade-up">
     <i data-lucide="check" class="w-4 h-4 text-sage-200"></i>
@@ -530,38 +733,25 @@
   </div>
 
   <script>
-    // Verified 2026 CMS Medicare & PayerPrice commercial averages
+    // Verified 2026 CMS Medicare & PayerPrice commercial national averages (17 codes)
     const CPT_BENCHMARKS = {
-      '99284': {
-        title: 'ER Visit (Moderate–High)',
-        explain: 'Emergency physician evaluation. Medicare physician fee is $118.24; average total ER charge with facility fee is ~$1,763.',
-        medicare: 118.24,
-        commercialAvg: 148.15
-      },
-      '85025': {
-        title: 'Complete Blood Count (CBC)',
-        explain: 'Routine blood test measuring red/white cells and platelets. Independent labs typically charge $10–$25.',
-        medicare: 7.77,
-        commercialAvg: 8.54
-      },
-      '80053': {
-        title: 'Comprehensive Metabolic Panel',
-        explain: 'Checks kidney, liver, blood sugar, and electrolyte levels.',
-        medicare: 10.56,
-        commercialAvg: 11.72
-      },
-      '71046': {
-        title: 'Chest X-Ray (2 Views)',
-        explain: 'Front and side chest X-ray with radiologist interpretation.',
-        medicare: 33.07,
-        commercialAvg: 42.83
-      },
-      '96374': {
-        title: 'IV Medication Push (Initial)',
-        explain: 'First medication administered directly through an IV line.',
-        medicare: 37.74,
-        commercialAvg: 64.30
-      }
+      '99283': { title: 'ER Visit (Level 3, Low)', medicare: 69.47, commercialAvg: 85.82, explain: 'Low-complexity ER doctor evaluation. Facility fee is billed separately.' },
+      '99284': { title: 'ER Visit (Level 4, Moderate)', medicare: 118.24, commercialAvg: 148.15, explain: 'Moderate ER doctor evaluation. Avg total ER charge with facility fee is ~$1,763.' },
+      '99285': { title: 'ER Visit (Level 5, High)', medicare: 171.35, commercialAvg: 213.78, explain: 'High-complexity ER doctor evaluation for serious/urgent emergencies.' },
+      '99213': { title: 'Office Visit (Low)', medicare: 95.19, commercialAvg: 90.26, explain: 'Standard established-patient office or urgent care visit (~15–20 min).' },
+      '99214': { title: 'Office Visit (Moderate)', medicare: 135.61, commercialAvg: 129.76, explain: 'Moderate-complexity established-patient office visit (~30 min).' },
+      '85025': { title: 'Complete Blood Count (CBC)', medicare: 7.77, commercialAvg: 8.54, explain: 'Automated CBC with differential. Independent labs typically charge $10–$25.' },
+      '85027': { title: 'CBC (Without Diff)', medicare: 6.47, commercialAvg: 6.00, explain: 'Basic automated CBC without white-blood-cell differential.' },
+      '85048': { title: 'White Blood Cell Count (WBC)', medicare: 2.54, commercialAvg: 2.74, explain: 'Standalone WBC test. Cannot be billed separately alongside CBC (85025).' },
+      '80053': { title: 'Comprehensive Metabolic Panel', medicare: 10.56, commercialAvg: 11.72, explain: '14-marker blood panel (kidney, liver, electrolytes, glucose).' },
+      '81003': { title: 'Urinalysis (Automated)', medicare: 2.25, commercialAvg: 2.88, explain: 'Automated urine dipstick screening test without microscope.' },
+      '81025': { title: 'Urine Pregnancy Test', medicare: 8.61, commercialAvg: 8.73, explain: 'Visual urine hCG pregnancy test.' },
+      '71046': { title: 'Chest X-Ray (2 Views)', medicare: 33.07, commercialAvg: 42.83, explain: 'Front and side chest X-ray with radiologist report.' },
+      '70450': { title: 'CT Head/Brain (No Contrast)', medicare: 39.41, commercialAvg: 181.83, explain: 'Head CT scan without contrast dye.' },
+      '93000': { title: 'EKG / ECG (12-Lead)', medicare: 15.36, commercialAvg: 23.80, explain: 'Routine 12-lead electrocardiogram with physician interpretation.' },
+      '96374': { title: 'IV Medication Push (Initial)', medicare: 37.74, commercialAvg: 64.30, explain: 'First medication administered directly through an IV line.' },
+      '96375': { title: 'IV Medication Push (Each Addl)', medicare: 15.70, commercialAvg: 25.06, explain: 'Each additional sequential IV medication push after the initial drug.' },
+      '96361': { title: 'IV Hydration (Each Addl Hr)', medicare: 13.03, commercialAvg: 22.05, explain: 'Each additional hour of IV fluid hydration.' }
     };
 
     const SCENARIOS = {
@@ -682,9 +872,228 @@
       statusFilter: 'all',
       disputeType: 'email',
       disputeTone: 'formal',
-      isDisputeUnlocked: false,
+      coverageMode: 'insured',
+      lang: 'en',
       chartInstance: null
     };
+
+    const HISTORY_KEY = 'clearbill_history_v1';
+
+    const I18N = {
+      en: {
+        navUpload: 'Upload bill',
+        navReview: 'Review',
+        navGlossary: 'Glossary',
+        heroBadge: '100% Free · Processed only on your device · 2026 CMS benchmarks',
+        heroTitle: 'Understand your hospital bill in plain English.',
+        heroSub: 'Drop in a medical bill or EOB to spot duplicates, compare against fair prices, and generate a ready-to-send dispute note.',
+        dropTitle: 'Drop your bill or EOB here',
+        dropSub: 'PDF, photo, or CSV · stays on your device',
+        btnChoose: 'Choose file',
+        btnDemoEr: 'Try ER sample',
+        btnDemoLab: 'Try lab sample',
+        privacyNote: '100% private · Nothing is uploaded to any server. Bills stay only in your browser.',
+        historyTitle: 'Recent analyses (saved on this device)',
+        historyClear: 'Clear all data',
+        btnNewBill: 'New bill',
+        btnAddCharge: 'Add charge',
+        kpiBilledLabel: 'Total billed',
+        kpiSavingsLabel: 'Estimated savings',
+        covInsured: 'Insured / EOB',
+        covSelfPay: 'Uninsured / Self-Pay',
+        covTipInsured: 'Check your EOB before paying: compare Allowed Amount (negotiated rate) vs. Billed Amount. You only owe your Deductible, Copay, or Coinsurance — never the Contractual Adjustment.',
+        covTipSelfPay: 'Uninsured? Under the federal No Surprises Act, you can request a Good Faith Estimate and formally dispute bills that are $400+ above it. Also ask for a prompt-pay discount or 501(r) Charity Care.',
+        btnReviewDup: 'Review duplicates',
+        tabCharges: 'Charges',
+        tabCompare: 'Compare',
+        tabDispute: 'Dispute note',
+        fltAll: 'All',
+        fltDup: 'Duplicates',
+        fltHigh: 'High',
+        fltFair: 'Fair',
+        yourDetails: 'Your details',
+        tplFormal: 'Price dispute',
+        tplItemized: 'Itemized bill',
+        tplCharity: 'Charity care',
+        tplNsa: 'No Surprises Act',
+        btnSendEmail: 'Send email',
+        btnCopy: 'Copy',
+        btnDownload: 'Download',
+        btnRetake: 'Retake photo',
+        glossaryTitle: 'Key terms, simplified',
+        glossarySub: 'Common words on US bills and EOBs without the jargon.',
+        statusDup: 'Duplicate',
+        statusHigh: 'High price',
+        statusFair: 'Fair'
+      },
+      es: {
+        navUpload: 'Subir factura',
+        navReview: 'Revisar',
+        navGlossary: 'Glosario',
+        heroBadge: '100% Gratis · Procesado solo en tu dispositivo · Tarifas CMS 2026',
+        heroTitle: 'Entiende tu factura médica en lenguaje sencillo.',
+        heroSub: 'Sube una factura médica o EOB para detectar cargos duplicados, comparar precios justos y crear una carta de reclamo lista para enviar.',
+        dropTitle: 'Suelta tu factura o EOB aquí',
+        dropSub: 'PDF, foto o CSV · no sale de tu dispositivo',
+        btnChoose: 'Elegir archivo',
+        btnDemoEr: 'Ver ejemplo ER',
+        btnDemoLab: 'Ver ejemplo lab',
+        privacyNote: '100% privado · Nada se sube a ningún servidor. Tus facturas quedan solo en tu navegador.',
+        historyTitle: 'Análisis recientes (guardados en este dispositivo)',
+        historyClear: 'Borrar todo',
+        btnNewBill: 'Nueva factura',
+        btnAddCharge: 'Agregar cargo',
+        kpiBilledLabel: 'Total facturado',
+        kpiSavingsLabel: 'Ahorro estimado',
+        covInsured: 'Asegurado / EOB',
+        covSelfPay: 'Sin seguro / Pago propio',
+        covTipInsured: 'Revisa tu EOB antes de pagar: compara el Allowed Amount (tarifa negociada) frente al monto facturado. Solo debes pagar tu deducible, copago o coseguro — nunca el ajuste contractual.',
+        covTipSelfPay: '¿Sin seguro? Bajo la ley federal No Surprises Act, puedes pedir un Good Faith Estimate y disputar facturas que superen en $400 o más el estimado. Pide también descuento por pronto pago o Charity Care.',
+        btnReviewDup: 'Ver duplicados',
+        tabCharges: 'Cargos',
+        tabCompare: 'Comparar',
+        tabDispute: 'Carta de reclamo',
+        fltAll: 'Todos',
+        fltDup: 'Duplicados',
+        fltHigh: 'Altos',
+        fltFair: 'Justos',
+        yourDetails: 'Tus datos',
+        tplFormal: 'Disputa de precio',
+        tplItemized: 'Factura detallada',
+        tplCharity: 'Ayuda financiera',
+        tplNsa: 'No Surprises Act',
+        btnSendEmail: 'Enviar correo',
+        btnCopy: 'Copiar',
+        btnDownload: 'Descargar',
+        btnRetake: 'Tomar otra foto',
+        glossaryTitle: 'Términos clave simplificados',
+        glossarySub: 'Palabras comunes en facturas médicas y EOB en EE. UU. sin tecnicismos.',
+        statusDup: 'Duplicado',
+        statusHigh: 'Precio alto',
+        statusFair: 'Justo'
+      }
+    };
+
+    const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+
+    function applyLanguage(lang) {
+      state.lang = lang === 'es' ? 'es' : 'en';
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.getAttribute('data-lang') === state.lang;
+        btn.className = active
+          ? 'lang-btn px-2.5 py-1 rounded-full bg-white text-ink shadow-soft transition-all'
+          : 'lang-btn px-2.5 py-1 rounded-full text-muted hover:text-ink transition-all';
+      });
+      renderCoverageTip();
+      renderKPIs();
+      renderItems();
+      renderHistory();
+      generateDisputeText();
+    }
+
+    function renderCoverageTip() {
+      const tip = document.getElementById('coverageTipText');
+      if (tip) {
+        tip.textContent = state.coverageMode === 'selfpay' ? t('covTipSelfPay') : t('covTipInsured');
+      }
+      document.querySelectorAll('.cov-btn').forEach(btn => {
+        const active = btn.getAttribute('data-coverage') === state.coverageMode;
+        btn.className = active
+          ? 'cov-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-ink shadow-soft transition-all'
+          : 'cov-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-muted hover:text-ink transition-all';
+      });
+    }
+
+    function syncTonePills() {
+      document.querySelectorAll('.tone-pill').forEach(btn => {
+        const active = btn.getAttribute('data-tone') === state.disputeTone;
+        btn.className = active
+          ? 'tone-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-sage-600 text-white transition-colors'
+          : 'tone-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-canvas text-muted hover:text-ink transition-colors';
+      });
+      const sel = document.getElementById('selTone');
+      if (sel && sel.value !== state.disputeTone) sel.value = state.disputeTone;
+    }
+
+    // Live duplicate detector across all current items
+    function detectDuplicatesInPlace(items) {
+      const seen = new Map();
+      items.forEach(item => {
+        const normCode = (item.cpt && item.cpt !== 'N/A' && !String(item.cpt).startsWith('REV ')) ? String(item.cpt).toUpperCase().trim() : '';
+        const normTitle = String(item.title || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
+        const key = `${item.date || ''}|${normCode || normTitle}|${round2(item.billed)}`;
+        if (seen.has(key) && item.status !== 'duplicate' && !/mod\s*91|split fee/i.test(item.note || '')) {
+          item.status = 'duplicate';
+          item.note = 'Possible duplicate';
+          item.disputed = true;
+        } else {
+          seen.set(key, true);
+        }
+      });
+    }
+
+    function saveHistorySnapshot(title, meta, items, patientInfo) {
+      try {
+        const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+        const total = round2(items.reduce((acc, i) => acc + (Number(i.billed) || 0), 0));
+        const entry = {
+          id: 'h-' + Date.now(),
+          savedAt: new Date().toLocaleDateString(state.lang === 'es' ? 'es-US' : 'en-US', { month: 'short', day: 'numeric' }),
+          title: String(title || 'Medical bill').slice(0, 60),
+          meta: String(meta || '').slice(0, 90),
+          total,
+          count: items.length,
+          items: items.slice(0, 80),
+          patientInfo: { ...patientInfo }
+        };
+        const updated = [entry, ...list.filter(x => x.title !== entry.title || x.total !== entry.total)].slice(0, 8);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
+        renderHistory();
+      } catch (e) {}
+    }
+
+    function renderHistory() {
+      const section = document.getElementById('historySection');
+      const listEl = document.getElementById('historyList');
+      if (!section || !listEl) return;
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch (e) { list = []; }
+      if (!list.length) {
+        section.classList.add('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+      section.classList.remove('hidden');
+      listEl.innerHTML = list.map(entry => `
+        <button type="button" data-history-id="${entry.id}" class="w-full surface px-4 py-3 flex items-center justify-between gap-3 text-left hover:shadow-float transition-all">
+          <div class="min-w-0">
+            <div class="text-sm font-medium text-ink truncate">${entry.title}</div>
+            <div class="text-xs text-muted truncate">${entry.savedAt} · ${entry.count} ${state.lang === 'es' ? 'cargos' : 'items'}</div>
+          </div>
+          <span class="text-sm font-semibold text-ink tabular-nums shrink-0">${fmt(entry.total)}</span>
+        </button>
+      `).join('');
+      listEl.querySelectorAll('[data-history-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = list.find(x => x.id === btn.getAttribute('data-history-id'));
+          if (!found) return;
+          clearUploadPreview();
+          state.items = JSON.parse(JSON.stringify(found.items || []));
+          state.patientInfo = { ...(found.patientInfo || state.patientInfo) };
+          document.getElementById('scenarioTitle').textContent = found.title;
+          document.getElementById('scenarioMeta').textContent = found.meta || `${found.count} items · ${found.savedAt}`;
+          syncInputs();
+          refreshAll();
+          showResultsView();
+          showToast(state.lang === 'es' ? 'Análisis cargado' : 'Loaded from device history');
+        });
+      });
+    }
 
     const fmt = (n) => '$' + (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const fmtRound = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('en-US');
@@ -699,25 +1108,34 @@
 
     function statusPill(status) {
       if (status === 'duplicate') {
-        return `<span class="px-3 py-1 rounded-full text-xs font-medium bg-coral-50 text-coral-600">Duplicate</span>`;
+        return `<span class="px-3 py-1 rounded-full text-xs font-medium bg-coral-50 text-coral-600">${t('statusDup')}</span>`;
       }
       if (status === 'overpriced') {
-        return `<span class="px-3 py-1 rounded-full text-xs font-medium bg-amberish-50 text-amberish-700">High price</span>`;
+        return `<span class="px-3 py-1 rounded-full text-xs font-medium bg-amberish-50 text-amberish-700">${t('statusHigh')}</span>`;
       }
-      return `<span class="px-3 py-1 rounded-full text-xs font-medium bg-sage-50 text-sage-700">Fair</span>`;
+      return `<span class="px-3 py-1 rounded-full text-xs font-medium bg-sage-50 text-sage-700">${t('statusFair')}</span>`;
+    }
+
+    function round2(n) {
+      return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
     }
 
     function computeMetrics() {
       let billed = 0, commercial = 0, duplicateTotal = 0, savings = 0, flagged = 0;
       state.items.forEach(item => {
-        billed += Number(item.billed) || 0;
-        if (item.status === 'duplicate') duplicateTotal += Number(item.billed) || 0;
-        else commercial += Number(item.commercialAvg) || 0;
+        billed = round2(billed + (Number(item.billed) || 0));
+        if (item.status === 'duplicate') {
+          duplicateTotal = round2(duplicateTotal + (Number(item.billed) || 0));
+        } else if (item.commercialAvg != null) {
+          commercial = round2(commercial + Number(item.commercialAvg));
+        }
         if (item.status !== 'normal') flagged++;
         if (item.disputed) {
-          savings += item.status === 'duplicate'
-            ? (Number(item.billed) || 0)
-            : Math.max(0, (Number(item.billed) || 0) - (Number(item.commercialAvg) || 0));
+          if (item.status === 'duplicate') {
+            savings = round2(savings + (Number(item.billed) || 0));
+          } else if (item.commercialAvg != null) {
+            savings = round2(savings + Math.max(0, (Number(item.billed) || 0) - Number(item.commercialAvg)));
+          }
         }
       });
       return { billed, commercial, duplicateTotal, savings, flagged };
@@ -737,8 +1155,18 @@
       document.getElementById('eobCoinsurance').textContent = fmt(m.commercial * 0.2);
       document.getElementById('eobDuplicateTotal').textContent = fmt(m.duplicateTotal);
       document.getElementById('eobSummaryPill').textContent = m.duplicateTotal > 0 ? `${fmtRound(m.duplicateTotal)} duplicate` : 'No duplicates';
-      const pwTag = document.getElementById('paywallSavingsTag');
-      if (pwTag) pwTag.textContent = m.savings > 0 ? `Est. ${fmtRound(m.savings)} in potential savings` : 'Ready-to-send dispute kit';
+      const dupCount = state.items.filter(i => i.status === 'duplicate').length;
+      const dupBanner = document.getElementById('duplicateAlertBanner');
+      if (dupBanner) {
+        if (dupCount > 0) {
+          dupBanner.classList.remove('hidden');
+          document.getElementById('duplicateAlertText').textContent = state.lang === 'es'
+            ? `Se detectaron ${dupCount} posible(s) cargo(s) duplicado(s) (${fmt(m.duplicateTotal)}).`
+            : `${dupCount} possible duplicate ${dupCount === 1 ? 'charge' : 'charges'} spotted (${fmt(m.duplicateTotal)}).`;
+        } else {
+          dupBanner.classList.add('hidden');
+        }
+      }
     }
 
     function renderItems() {
@@ -764,7 +1192,7 @@
                 ${statusPill(item.status)}
               </div>
               <div class="text-xs text-muted mt-0.5 truncate">
-                ${item.cpt !== 'N/A' ? `CPT ${item.cpt} · ` : ''}Fair avg ${fmt(item.commercialAvg)}
+                ${item.cpt !== 'N/A' ? `CPT ${item.cpt} · ` : ''}${item.commercialAvg != null ? `Fair avg ${fmt(item.commercialAvg)}` : item.note}
               </div>
             </div>
           </label>
@@ -818,14 +1246,14 @@
             },
             {
               label: 'Commercial avg',
-              data: state.items.map(i => i.commercialAvg),
+              data: state.items.map(i => i.commercialAvg != null ? i.commercialAvg : 0),
               backgroundColor: '#2d9d82',
               borderRadius: 10,
               borderSkipped: false
             },
             {
               label: 'Medicare 2026',
-              data: state.items.map(i => i.medicare),
+              data: state.items.map(i => i.medicare != null ? i.medicare : 0),
               backgroundColor: '#b7c7c2',
               borderRadius: 10,
               borderSkipped: false
@@ -854,7 +1282,7 @@
       const lines = disputed.length > 0
         ? disputed.map(i => i.status === 'duplicate'
           ? `• CPT ${i.cpt} (${i.title}) — ${fmt(i.billed)}: appears twice on ${i.date} with no Modifier 91. Please remove the duplicate charge.`
-          : `• CPT ${i.cpt} (${i.title}) — Billed ${fmt(i.billed)} vs. ${fmt(i.commercialAvg)} commercial avg (Medicare ${fmt(i.medicare)}). Please review and adjust to a fair rate.`).join('\n')
+          : (i.commercialAvg != null ? `• CPT ${i.cpt} (${i.title}) — Billed ${fmt(i.billed)} vs. ${fmt(i.commercialAvg)} commercial avg (Medicare ${fmt(i.medicare)}). Please review and adjust to a fair rate.` : `• CPT ${i.cpt} (${i.title}) — Billed ${fmt(i.billed)}. Please provide an itemized review and confirm the in-network allowed amount.`)).join('\n')
         : '• No charges selected yet.';
 
       let text = '';
@@ -862,7 +1290,9 @@
         if (state.disputeTone === 'itemized') {
           text = `Subject: Itemized bill request — Account #${p.accountNo}\n\nHi ${p.hospital} Billing Team,\n\nI'm writing about my visit on ${p.visitDate} (Account #${p.accountNo}, ${p.insurer}). Before paying, could you please send an itemized statement with full CPT codes and modifiers, and pause any collections while I review?\n\nI specifically have questions about:\n${lines}\n\nThanks so much for your help.\n\nBest,\n${p.name}`;
         } else if (state.disputeTone === 'financial') {
-          text = `Subject: Prompt-pay discount / financial assistance — Account #${p.accountNo}\n\nHi Patient Financial Services,\n\nI'd like to resolve account #${p.accountNo} (${p.visitDate}), though several charges are well above typical Medicare and commercial rates:\n\n${lines}\n\nCould you share any prompt-pay discount or financial assistance options available for the adjusted balance?\n\nThank you,\n${p.name}`;
+          text = `Subject: Charity Care / Financial Assistance request — Account #${p.accountNo}\n\nHi Patient Financial Services,\n\nI am writing to request an application for your hospital's Financial Assistance / Charity Care policy (IRS 501(r) program) for account #${p.accountNo} (${p.visitDate}).\n\nWhile my application is reviewed, could you please pause billing and collections, and let me know if any prompt-pay or uninsured discounts apply to the adjusted balance?\n\nItems under review:\n${lines}\n\nThank you for your help.\n\nBest,\n${p.name}`;
+        } else if (state.disputeTone === 'nsa') {
+          text = `Subject: No Surprises Act / Good Faith Estimate review — Account #${p.accountNo}\n\nHi ${p.hospital} Billing Team,\n\nI am requesting a review of account #${p.accountNo} (${p.visitDate}) under the federal No Surprises Act. Please confirm whether these charges are eligible for balance-billing protection (emergency or out-of-network care at an in-network facility) or the Good Faith Estimate dispute process if the final bill exceeds my estimate by $400 or more.\n\nPlease place this account on a 30-day hold while reviewing:\n${lines}\n\nThank you,\n${p.name}`;
         } else {
           text = `Subject: Billing review request — Account #${p.accountNo}\n\nHi ${p.hospital} Billing Team,\n\nAfter reviewing account #${p.accountNo} (${p.visitDate}, ${p.insurer}) against 2026 CMS Medicare rates and published commercial averages, I noticed an estimated ${fmt(m.savings)} in duplicate or over-market charges:\n\n${lines}\n\nCould you please place this account on a 30-day hold, audit these CPT codes, send a corrected claim to ${p.insurer} if needed, and share an updated statement?\n\nThank you,\n${p.name}`;
         }
@@ -927,11 +1357,13 @@
       state.patientInfo = { ...s.patientInfo };
       document.getElementById('scenarioTitle').textContent = customTitle || s.title;
       document.getElementById('scenarioMeta').textContent = customMeta || s.meta;
+      try { localStorage.removeItem('clearbill_unlocked_v1'); } catch (e) {}
       syncInputs();
       refreshAll();
     }
 
     function refreshAll() {
+      detectDuplicatesInPlace(state.items);
       renderKPIs();
       renderItems();
       generateDisputeText();
@@ -954,6 +1386,7 @@
       document.getElementById('uploadStatus').classList.add('hidden');
       document.getElementById('ocrProgressWrap').classList.add('hidden');
       document.getElementById('ocrRawWrap').classList.add('hidden');
+      document.getElementById('blurWarningBanner').classList.add('hidden');
       document.getElementById('btnToggleOcrText').classList.add('hidden');
       document.getElementById('fileInput').value = '';
     }
@@ -968,76 +1401,122 @@
       document.getElementById('lightboxModal').classList.remove('hidden');
     }
 
+    function cleanOcrLine(raw) {
+      let l = String(raw || '').replace(/[\u2013\u2014]/g, '-').replace(/[|[\]{}~\`]/g, ' ').replace(/\s+/g, ' ').trim();
+      l = l.replace(/(\$|S)\s+(\d)/g, '$1$2');
+      l = l.replace(/(\d)\s+\.\s*(\d{2})\b/g, '$1.$2');
+      l = l.replace(/(^|\s)S(\d{1,3}(?:,\d{3})*\.\d{2})(?=\s|$)/g, '$1$$$2');
+      l = l.replace(/\$([\d,]*)[lI]([\d,]*\.[\dO]{2})/g, (m, pre, post) => '$' + pre + '1' + post);
+      l = l.replace(/(\$[\d,]*\.)([0-9O]{2})\b/g, (m, pre, dec) => pre + dec.replace(/O/g, '0'));
+      l = l.replace(/(\$[\d,]*)[O]([0-9,.]*\.\d{2})/g, '$10$2');
+      l = l.replace(/(\$[\d,]*)[O]([0-9,.]*\.\d{2})/g, '$10$2');
+      return l.trim();
+    }
+
     function extractBillMetadata(rawText) {
       const meta = {};
-      const acc = rawText.match(/Account\s*(?:#|No\.?|:)?\s*([A-Z0-9-]{5,})/i);
+      const acc = rawText.match(/\b(?:Account|Acct|Patient\s*Acct)\s*(?:#\s*:?|No\.?\s*:?|:)\s*([A-Z0-9-]{5,})/i);
       if (acc) meta.accountNo = acc[1].trim();
-      const pat = rawText.match(/Patient\s*:\s*([A-Za-z .'-]{3,40})/i);
-      if (pat) meta.name = pat[1].replace(/\s+(Admit|Discharge|Location).*/i, '').trim();
-      const dt = rawText.match(/(?:Admit\s*Date|Date\s*of\s*Service)\s*:\s*(\d{1,2}\/\d{1,2}\/\d{2,4})/i);
+      const pat = rawText.match(/\bPatient\s*(?:Name)?\s*:\s*([A-Za-z .'-]{3,40})/i);
+      if (pat) meta.name = pat[1].replace(/\s+(?:Admit|Discharge|Location|Account|DOB|Date).*$/i, '').trim();
+      const dt = rawText.match(/(?:Admit\s*Date|Date\s*of\s*Service|Service\s*Date|DOS)\s*:\s*(\d{1,2}\/\d{1,2}\/\d{2,4})/i);
       if (dt) meta.visitDate = dt[1].trim();
-      const bal = rawText.match(/(?:Current\s+(?:Account\s+)?Balance|Balance\s*Due|Amount\s*Due)\s*:\s*\$?\s*([\d,]+\.\d{2})/i);
+      const bal = rawText.match(/(?:Current\s+(?:Account\s+)?Balance|Balance\s*Due|Amount\s*Due|Total\s*Due)\s*[:\s]*\$?\s*([\d,]+\.\d{2})/i);
       if (bal) meta.currentBalance = parseFloat(bal[1].replace(/,/g, ''));
-      const hosp = rawText.match(/(Atrium Health|Mayo Clinic|Cleveland Clinic|Kaiser Permanente|HCA Healthcare|Mount Sinai|Johns Hopkins|[A-Z][A-Za-z'&\s]{2,30}(?:Hospital|Medical Center|Health System|Regional Health))/i);
+      const hosp = rawText.match(/\b(Atrium Health|Mayo Clinic|Cleveland Clinic|Kaiser Permanente|HCA Healthcare|Mount Sinai|Johns Hopkins|BJC HealthCare|Mercy Hospital|SSM Health|UCSF Health|NYU Langone|Mass General|Northwestern Medicine|[A-Z][A-Za-z'&\s]{2,28}(?:Hospital|Medical Center|Health System|Regional Health|Urgent Care))\b/i);
       if (hosp) meta.hospital = hosp[1].trim();
-      const ins = rawText.match(/Visit\s*Coverages?\s*:?\s*\n?\s*([A-Za-z0-9 &'-]{3,35})/i);
+      const ins = rawText.match(/(?:Visit\s*Coverages?|Insurance|Plan\s*Name|Payer)\s*:?\s*\n?\s*([A-Za-z0-9 &'-]{3,35})/i);
       if (ins) meta.insurer = ins[1].trim();
       return meta;
     }
 
     const KNOWN_DESCRIPTIONS = {
-      '81003': { title: 'Urinalysis (Automated)', explain: 'Routine automated urine screening test without microscope.' },
-      '81025': { title: 'Urine Pregnancy Test', explain: 'Standard visual urine pregnancy test.' },
-      '96375': { title: 'IV Medication Push (Each Addl)', explain: 'Each additional sequential IV medication push after the initial drug.' },
-      'J2405': { title: 'Ondansetron Injection (4 mg)', explain: 'Anti-nausea medication (Zofran) given by injection.' },
-      'J2550': { title: 'Promethazine Injection', explain: 'Medication for nausea, vomiting, or allergic reactions.' },
-      'S0028': { title: 'Famotidine Vial (20 mg)', explain: 'Acid reducer medication (Pepcid) administered in hospital.' }
+      '99281': { title: 'ER Visit (Level 1, Minor)', explain: 'Minimal emergency department evaluation.' },
+      '99282': { title: 'ER Visit (Level 2, Low)', explain: 'Straightforward emergency department evaluation.' },
+      '99203': { title: 'New Patient Office Visit (Low)', explain: 'Initial outpatient evaluation, low complexity.' },
+      '99204': { title: 'New Patient Office Visit (Mod)', explain: 'Initial outpatient evaluation, moderate complexity.' },
+      '96360': { title: 'IV Hydration (Initial Hour)', explain: 'Initial 31–60 minutes of IV fluid hydration.' },
+      '80048': { title: 'Basic Metabolic Panel (BMP)', explain: '8-marker blood panel (electrolytes, kidney, glucose).' },
+      '82565': { title: 'Creatinine Blood Test', explain: 'Measures kidney function (included inside CMP 80053).' },
+      '84484': { title: 'Troponin Heart Test', explain: 'Cardiac marker test often ordered for chest pain.' },
+      '85610': { title: 'Prothrombin Time (PT)', explain: 'Blood clotting speed test.' },
+      '87880': { title: 'Rapid Strep A Test', explain: 'Quick throat swab test for strep throat.' },
+      '74177': { title: 'CT Abdomen & Pelvis (w/ Contrast)', explain: 'Abdominal/pelvic CT scan using contrast dye.' },
+      '73030': { title: 'Shoulder X-Ray (2+ Views)', explain: 'Complete shoulder X-ray series.' },
+      '72148': { title: 'Lumbar Spine MRI (No Contrast)', explain: 'Lower back MRI scan without contrast.' },
+      '76700': { title: 'Abdominal Ultrasound', explain: 'Complete ultrasound imaging of the abdomen.' },
+      '12001': { title: 'Simple Wound Repair (<=2.5 cm)', explain: 'Closing a small superficial cut with stitches/glue.' },
+      '12002': { title: 'Simple Wound Repair (2.6–7.5 cm)', explain: 'Closing a medium superficial cut.' },
+      'J2405': { title: 'Ondansetron Injection (4 mg)', explain: 'Anti-nausea medication (Zofran).' },
+      'J2550': { title: 'Promethazine Injection', explain: 'Medication for nausea, vomiting, or allergies.' },
+      'S0028': { title: 'Famotidine Vial (20 mg)', explain: 'Acid reducer medication (Pepcid).' },
+      'J1100': { title: 'Dexamethasone Injection', explain: 'Steroid anti-inflammatory injection.' },
+      'J2270': { title: 'Morphine Sulfate Injection', explain: 'Hospital pain medication injection.' },
+      'J7030': { title: 'Normal Saline IV Bag (1000 mL)', explain: 'Standard IV hydration fluid bag.' },
+      'J7120': { title: 'Lactated Ringer’s IV (1000 mL)', explain: 'Balanced electrolyte IV hydration fluid.' },
+      'A4217': { title: 'Sterile Water (500 mL)', explain: 'Hospital sterile water supply.' }
     };
 
+    function isEobDocument(rawText) {
+      return /\b(explanation\s*of\s*benefits|not\s*a\s*bill|amount\s*billed\s+.*allowed|provider\s*billed\s+.*plan\s*paid|billed\s+.*discount\s+.*paid)\b/i.test(rawText);
+    }
+
     function parseBillText(rawText) {
-      const lines = rawText.split(/\r?\n/).map(l => l.replace(/\s+/g, ' ').trim()).filter(l => l.length >= 6);
+      const eobMode = isEobDocument(rawText);
+      const lines = String(rawText || '').split(/\r?\n/).map(cleanOcrLine).filter(l => l.length >= 6);
 
-      // Strictly skip headers, summaries, balances, totals, addresses, footers
-      const skipRegex = /\b(current\s*(?:account)?\s*balance|account\s*balance|previous\s*balance|balance\s*due|balance\s*:|total\s*charges|grand\s*total|subtotal|amount\s*due|patient\s*responsibility|you\s*owe|hospital\s*payments|payments?\s*(?:and|&)?\s*adjustments?|adjustment|discount|insurance\s*paid|plan\s*paid|admit\s*date|discharge\s*date|visit\s*coverages?|statement\s*date|due\s*date|mail\s*check|correspondence|please\s*call|if\s*you\s*have\s*any\s*questions|espanol|english|page\s*\d|po\s*box|member\s*id|group\s*#|account\s*:|svc\s*dt|cpt\s*\/?\s*hcpcs)\b/i;
+      const skipRegex = /\b(current\s*(?:account)?\s*balance|account\s*balance|previous\s*balance|new\s*balance|ending\s*balance|balance\s*due|balance\s*forward|total\s*charges?|total\s*billed|total\s*amount|total\s*due|total\s*payments?|total\s*adjustments?|grand\s*total|sub\s*-?\s*total|amount\s*due|please\s*pay|pay\s*this\s*amount|patient\s*responsibility|member\s*responsibility|you\s*owe|you\s*may\s*owe|hospital\s*payments?|payments?\s*(?:and|&)\s*adjustments?|payment\s*-\s*thank\s*you|insurance\s*paid|plan\s*paid|contractual\s*adjustment|network\s*discount|provider\s*write-?off|deductible\s*(?:applied|summary|met|remaining)|out-?of-?pocket\s*(?:max|summary|ytd)|year\s*to\s*date|benefit\s*period|admit\s*date|discharge\s*date|visit\s*coverages?|statement\s*date|due\s*date|mail\s*check|remit\s*to|correspondence|please\s*call|if\s*you\s*have\s*any\s*questions|espanol|page\s*\d|po\s*box|member\s*id|group\s*(?:#|no)|claim\s*(?:#|no)|tax\s*id|guarantor|billing\s*address|svc\s*dt|cpt\s*\/?\s*hcpcs|explanation\s*of\s*benefits|this\s*is\s*not\s*a\s*bill|sum\s*of\s*all)\b/i;
 
-      // Also skip section banner rows (no charge) and colon-terminated label lines
-      const moneyRegex = /\$?\s*(\d{1,3}(?:,\d{3})*\.\d{2}|\d+\.\d{2})\b/g;
-      const dateRegex = /^\s*(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})\b|\b(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})\b/;
-      const revCodeRegex = /\b(0\d{3})\b/;
-      const cptHcpcsRegex = /\b(99\d{3}|8\d{4}|7\d{4}|9[0-8]\d{3}|[1-6]\d{4}|[A-Z]\d{4})\b/;
-      const ndcRegex = /\b\d{10,11}\b/g;
+      const creditOrNegRegex = /(?:^|\s)(?:-\s*\$?\s*[\d,]+\.\d{2}|\(\s*\$?\s*[\d,]+\.\d{2}\s*\)|\$?\s*[\d,]+\.\d{2}\s*(?:-(?=\s|$)|CR\b))/i;
+      const labelMoneyRegex = /^[A-Za-z][A-Za-z\s/-]{2,35}:\s*\$?[\d,]+\.\d{2}$/;
+      const moneyRegex = /\$?\s*(\d{1,3}(?:,\d{3})*\.\d{2}|\d+\.\d{2})(?=\s|$|[A-Za-z,;])/g;
+      const dateRegex = /(?:^|\s)(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}-\d{2}-\d{2})(?=\s|$)/;
+      const revCodeRegex = /\b(0[1-9]\d{2})\b/;
+      const cptHcpcsRegex = /\b(99\d{3}|8\d{4}|7\d{4}|9[0-8]\d{3}|[1-6]\d{4}|[A-HJ-NP-V]\d{4})\b/;
+      const ndcRegex = /\b\d{10,12}\b/g;
+      const modSplitRegex = /\b(?:mod(?:ifier)?\s*)?(26|TC)\b/i;
+      const mod91Regex = /\b(?:mod(?:ifier)?\s*91|91)\b/i;
 
       const extracted = [];
-      const seenKeys = new Set();
+      const seenExact = new Map();
+      const cptsPresent = new Set();
 
       for (const line of lines) {
         if (skipRegex.test(line)) continue;
-        // Skip header label lines like "Current Account Balance: $2,126.67"
-        if (/^[A-Za-z\s]+:\s*\$?[\d,]+\.\d{2}$/.test(line)) continue;
+        if (labelMoneyRegex.test(line)) continue;
 
-        const amounts = [...line.matchAll(moneyRegex)]
-          .map(m => parseFloat(m[1].replace(/,/g, '')))
-          .filter(v => !isNaN(v) && v >= 0.5 && v <= 100000);
+        const lineNoDate = line.replace(dateRegex, ' ');
+        if (creditOrNegRegex.test(lineNoDate) && (lineNoDate.match(moneyRegex) || []).length <= 1) continue;
+        if (/^\s*(?:payment|credit|adjustment|write-?off|discount|refund|copay\s*paid|coinsurance)\b/i.test(lineNoDate)) continue;
+
+        const amounts = [];
+        for (const m of lineNoDate.matchAll(/(\$?\s*(\d{1,3}(?:,\d{3})*\.\d{2}|\d+\.\d{2}))/g)) {
+          const idx = m.index;
+          const before = lineNoDate.slice(Math.max(0, idx - 2), idx);
+          const after = lineNoDate.slice(idx + m[0].length, idx + m[0].length + 4);
+          if (before.includes('-') || before.includes('(') || after.includes(')') || /^\s*(?:-(?=\s|$)|CR\b)/i.test(after)) continue;
+          const val = parseFloat(m[2].replace(/,/g, ''));
+          if (!isNaN(val) && val >= 0.5 && val <= 100000) amounts.push(round2(val));
+        }
         if (amounts.length === 0) continue;
 
         const dateMatch = line.match(dateRegex);
         const revMatch = line.match(revCodeRegex);
+        if (/\b[A-Z]{2}\s+\d{5}(?:-\d{4})?\b/.test(line) && !revMatch) continue;
         const codeMatch = line.match(cptHcpcsRegex);
-
-        // Must look like an actual itemized charge row:
-        // has a service date OR a valid CPT/HCPCS code OR a 4-digit revenue code
         if (!dateMatch && !codeMatch && !revMatch) continue;
 
-        const billed = amounts[amounts.length - 1];
+        const billed = eobMode && amounts.length >= 2 ? amounts[0] : amounts[amounts.length - 1];
+
         let desc = line
-          .replace(moneyRegex, '')
-          .replace(dateRegex, '')
-          .replace(revCodeRegex, '')
-          .replace(cptHcpcsRegex, '')
-          .replace(ndcRegex, '')
-          .replace(/\b\d+\s*$/, '') // trailing Qty integer
+          .replace(moneyRegex, ' ')
+          .replace(dateRegex, ' ')
+          .replace(revCodeRegex, ' ')
+          .replace(cptHcpcsRegex, ' ')
+          .replace(ndcRegex, ' ')
+          .replace(/\b\d+\s*$/, '')
           .replace(/^[^A-Za-z]+/, '')
-          .replace(/[$|\[\]{}_*]+/g, ' ')
+          .replace(/[$*]+/g, ' ')
           .replace(/\s+/g, ' ')
           .trim();
 
@@ -1046,56 +1525,182 @@
         const cpt = codeMatch ? codeMatch[1] : (revMatch ? `REV ${revMatch[1]}` : 'N/A');
         const bm = codeMatch && CPT_BENCHMARKS[codeMatch[1]];
         const knownDesc = codeMatch && KNOWN_DESCRIPTIONS[codeMatch[1]];
-
-        const title = bm
-          ? bm.title
-          : knownDesc
-            ? knownDesc.title
-            : (desc || 'Hospital service').slice(0, 52);
-
-        const medicare = bm ? bm.medicare : Math.round(billed * 0.25 * 100) / 100;
-        const commercialAvg = bm ? bm.commercialAvg : Math.round(billed * 0.38 * 100) / 100;
+        const title = bm ? bm.title : (knownDesc ? knownDesc.title : (desc || 'Hospital service').slice(0, 52));
         const explain = bm
           ? bm.explain
           : knownDesc
-            ? `${knownDesc.explain} (Extracted from your bill; compare with your EOB allowed amount.)`
+            ? `${knownDesc.explain} (Compare with your EOB allowed amount.)`
             : 'Extracted automatically from your itemized statement. Verify against your EOB allowed amount.';
+        const dateStr = dateMatch ? dateMatch[1] : (state.patientInfo.visitDate || '');
+        const lineForMod = lineNoDate.replace(moneyRegex, ' ');
+        const hasMod26orTC = modSplitRegex.test(lineForMod) || /\b(PROF|TECH|INTERP)\b/i.test(lineForMod);
+        const hasMod91 = mod91Regex.test(lineForMod) && /\b(91|REPEAT)\b/i.test(lineForMod);
 
         const dupKey = cpt !== 'N/A' && !cpt.startsWith('REV ')
-          ? `cpt:${cpt}:${billed.toFixed(2)}`
-          : `desc:${title.toLowerCase().slice(0, 22)}:${billed.toFixed(2)}`;
-        const isDuplicate = seenKeys.has(dupKey);
-        seenKeys.add(dupKey);
+          ? `cpt:${dateStr}:${cpt}`
+          : `desc:${dateStr}:${title.toLowerCase().slice(0, 22)}`;
 
         let status = 'normal';
         let note = bm ? 'Within fair range' : 'Verify on EOB';
-        if (isDuplicate) {
-          status = 'duplicate';
-          note = 'Possible duplicate';
-        } else if (bm && billed > commercialAvg * 1.6) {
+        let disputed = false;
+
+        const prevList = seenExact.get(dupKey) || [];
+        if (prevList.length > 0) {
+          const exactMatch = prevList.some(p => Math.abs(p.billed - billed) < 0.01);
+          const anySplit = hasMod26orTC || prevList.some(p => p.hasMod26orTC);
+          if (anySplit) {
+            status = 'normal';
+            note = 'Split fee (26/TC)';
+          } else if (hasMod91) {
+            status = 'normal';
+            note = 'Repeat test (Mod 91)';
+          } else if (exactMatch) {
+            status = 'duplicate';
+            note = 'Possible duplicate';
+            disputed = true;
+          } else {
+            status = 'overpriced';
+            note = 'Same-day repeat (check 26/TC)';
+            disputed = true;
+          }
+        } else if (bm && billed > bm.commercialAvg * 1.6) {
           status = 'overpriced';
-          note = `${(billed / commercialAvg).toFixed(1)}× fair avg`;
+          note = `${(billed / bm.commercialAvg).toFixed(1)}× fair avg`;
+          disputed = true;
         } else if (!bm && billed >= 200) {
           status = 'overpriced';
           note = 'Check CPT rate';
+          disputed = true;
         }
+
+        prevList.push({ billed, hasMod26orTC });
+        seenExact.set(dupKey, prevList);
+        if (codeMatch) cptsPresent.add(codeMatch[1]);
 
         extracted.push({
           id: 'ocr-' + Date.now() + '-' + extracted.length,
-          date: dateMatch ? (dateMatch[1] || dateMatch[2]) : (state.patientInfo.visitDate || ''),
+          date: dateStr,
           cpt,
           title,
           explain,
           billed,
-          medicare,
-          commercialAvg,
+          medicare: bm ? bm.medicare : null,
+          commercialAvg: bm ? bm.commercialAvg : null,
           status,
           note,
-          disputed: status !== 'normal'
+          disputed
         });
       }
 
+      // CMS NCCI unbundling checks
+      const unbundlePairs = [
+        { parent: '85025', child: '85048', msg: 'Unbundled (included in CBC 85025)' },
+        { parent: '80053', child: '82565', msg: 'Unbundled (included in CMP 80053)' },
+        { parent: '80053', child: '80048', msg: 'Unbundled (included in CMP 80053)' }
+      ];
+      for (const rule of unbundlePairs) {
+        if (cptsPresent.has(rule.parent) && cptsPresent.has(rule.child)) {
+          for (const item of extracted) {
+            if (item.cpt === rule.child && item.status !== 'duplicate') {
+              item.status = 'duplicate';
+              item.note = rule.msg;
+              item.disputed = true;
+            }
+          }
+        }
+      }
+
       return extracted;
+    }
+
+    async function checkImageSharpness(imageUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const maxW = 640;
+            const scale = Math.min(1, maxW / img.width);
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const data = ctx.getImageData(0, 0, w, h).data;
+            // Fast grayscale Laplacian variance on interior pixels
+            let sum = 0, sumSq = 0, count = 0;
+            for (let y = 1; y < h - 1; y += 2) {
+              for (let x = 1; x < w - 1; x += 2) {
+                const idx = (y * w + x) * 4;
+                const g = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
+                const gL = 0.299 * data[idx - 4] + 0.587 * data[idx - 3] + 0.114 * data[idx - 2];
+                const gR = 0.299 * data[idx + 4] + 0.587 * data[idx + 5] + 0.114 * data[idx + 6];
+                const gU = 0.299 * data[idx - w * 4] + 0.587 * data[idx - w * 4 + 1] + 0.114 * data[idx - w * 4 + 2];
+                const gD = 0.299 * data[idx + w * 4] + 0.587 * data[idx + w * 4 + 1] + 0.114 * data[idx + w * 4 + 2];
+                const lap = (gL + gR + gU + gD) - 4 * g;
+                sum += lap;
+                sumSq += lap * lap;
+                count++;
+              }
+            }
+            const mean = sum / Math.max(1, count);
+            const variance = (sumSq / Math.max(1, count)) - mean * mean;
+            resolve({ width: img.width, height: img.height, variance, isBlurry: variance < 110 || img.width < 600 });
+          } catch (e) {
+            resolve({ width: img.width, height: img.height, variance: 999, isBlurry: false });
+          }
+        };
+        img.onerror = () => resolve({ width: 0, height: 0, variance: 999, isBlurry: false });
+        img.src = imageUrl;
+      });
+    }
+
+    function showBlurWarning(msg) {
+      const banner = document.getElementById('blurWarningBanner');
+      document.getElementById('blurWarningText').textContent = msg;
+      banner.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function applyParsedText(rawText, fileName, sourceLabel) {
+      const rawPre = document.getElementById('ocrRawText');
+      const toggleBtn = document.getElementById('btnToggleOcrText');
+      const statusText = document.getElementById('ocrStatusText');
+      const heroStatus = document.getElementById('uploadStatus');
+      const rawWrap = document.getElementById('ocrRawWrap');
+
+      rawPre.textContent = rawText || '(No text detected.)';
+      toggleBtn.classList.remove('hidden');
+
+      const meta = extractBillMetadata(rawText);
+      if (meta.hospital) state.patientInfo.hospital = meta.hospital;
+      if (meta.accountNo) state.patientInfo.accountNo = meta.accountNo;
+      if (meta.name) state.patientInfo.name = meta.name;
+      if (meta.visitDate) state.patientInfo.visitDate = meta.visitDate;
+      if (meta.insurer) state.patientInfo.insurer = meta.insurer;
+      syncInputs();
+
+      const parsedItems = parseBillText(rawText);
+      if (parsedItems.length > 0) {
+        state.items = parsedItems;
+        document.getElementById('scenarioTitle').textContent = `Scanned: ${fileName}`;
+        const balText = meta.currentBalance ? ` · Current balance: ${fmt(meta.currentBalance)}` : '';
+        document.getElementById('scenarioMeta').textContent = `${parsedItems.length} charge${parsedItems.length === 1 ? '' : 's'} extracted (${sourceLabel})${balText}`;
+        statusText.innerHTML = `Found <strong class="text-ink">${parsedItems.length} line item${parsedItems.length === 1 ? '' : 's'}</strong> from ${sourceLabel}.`;
+        heroStatus.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Extracted ${parsedItems.length} item${parsedItems.length === 1 ? '' : 's'} from ${fileName}`;
+        state.statusFilter = 'all';
+        refreshAll();
+        saveHistorySnapshot(`Scanned: ${fileName}`, `${parsedItems.length} charges (${sourceLabel})`, state.items, state.patientInfo);
+        switchTab('items');
+        showToast(`Found ${parsedItems.length} charge${parsedItems.length === 1 ? '' : 's'}`);
+      } else {
+        statusText.innerHTML = `Text was scanned, but no clear line-item prices (like <strong class="text-ink">85025 $145.00</strong>) were detected.`;
+        heroStatus.innerHTML = `<i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> No clear prices detected`;
+        rawWrap.classList.remove('hidden');
+        showBlurWarning('We could not read clear line-item charges. If this is a photo, retake it flat in bright light.');
+        showToast('No clear charge amounts found');
+      }
+      if (window.lucide) lucide.createIcons();
     }
 
     async function runOcrOnFile(file, imageUrl) {
@@ -1122,6 +1727,14 @@
       }
 
       try {
+        const sharp = await checkImageSharpness(imageUrl);
+        if (sharp.isBlurry) {
+          showBlurWarning(
+            sharp.width < 600
+              ? 'This image resolution is quite low — some numbers may be misread. Try uploading a sharper photo or original PDF.'
+              : 'This photo looks a bit blurry — some numbers may be misread. For best accuracy, retake flat on a table in good light.'
+          );
+        }
         const result = await Tesseract.recognize(imageUrl, 'eng', {
           logger: m => {
             if (m && typeof m.progress === 'number') {
@@ -1135,6 +1748,10 @@
         });
 
         const rawText = (result && result.data && result.data.text) ? result.data.text.trim() : '';
+        const confidence = (result && result.data && typeof result.data.confidence === 'number') ? Math.round(result.data.confidence) : 100;
+        if (confidence < 68) {
+          showBlurWarning(`Low readability detected (${confidence}% confidence) — please retake a clearer, well-lit photo and double-check every dollar amount.`);
+        }
         rawPre.textContent = rawText || '(No text detected in this image.)';
         toggleBtn.classList.remove('hidden');
         progressWrap.classList.add('hidden');
@@ -1157,6 +1774,7 @@
           heroStatus.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Extracted ${parsedItems.length} item${parsedItems.length === 1 ? '' : 's'} from ${file.name}`;
           state.statusFilter = 'all';
           refreshAll();
+          saveHistorySnapshot(`Scanned: ${file.name}`, `${parsedItems.length} charges extracted`, state.items, state.patientInfo);
           switchTab('items');
           showToast(`Found ${parsedItems.length} charge${parsedItems.length === 1 ? '' : 's'}`);
         } else {
@@ -1225,14 +1843,106 @@
         } else {
           document.getElementById('ocrStatusText').textContent = 'No price lines detected in this text file. Try adding charges manually or inspect the text.';
         }
+      } else if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+        thumbImg.src = '';
+        thumbImg.classList.add('hidden');
+        fileIcon.classList.remove('hidden');
+        document.getElementById('btnViewFullUpload').classList.add('hidden');
+        const progressWrap = document.getElementById('ocrProgressWrap');
+        const progressBar = document.getElementById('ocrProgressBar');
+        const progressPct = document.getElementById('ocrProgressPct');
+        progressWrap.classList.remove('hidden');
+        progressBar.style.width = '20%';
+        progressPct.textContent = 'Reading PDF pages...';
+        document.getElementById('ocrStatusText').textContent = 'Extracting text directly from your PDF...';
+
+        if (typeof pdfjsLib !== 'undefined') {
+          try {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            const buf = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+            let fullText = '';
+            const maxPages = Math.min(pdf.numPages, 6);
+            for (let p = 1; p <= maxPages; p++) {
+              const page = await pdf.getPage(p);
+              const content = await page.getTextContent();
+              // Group text items by approximate Y position to preserve table rows!
+              const rows = new Map();
+              for (const item of content.items) {
+                const y = Math.round(item.transform[5] / 4) * 4;
+                if (!rows.has(y)) rows.set(y, []);
+                rows.get(y).push({ x: item.transform[4], str: item.str });
+              }
+              const sortedYs = [...rows.keys()].sort((a, b) => b - a);
+              for (const y of sortedYs) {
+                const rowStr = rows.get(y).sort((a, b) => a.x - b.x).map(it => it.str).join(' ');
+                if (rowStr.trim()) fullText += rowStr.trim() + '\n';
+              }
+              progressBar.style.width = Math.round(20 + (p / maxPages) * 70) + '%';
+            }
+
+            fullText = fullText.trim();
+            if (fullText.length >= 40) {
+              progressWrap.classList.add('hidden');
+              applyParsedText(fullText, file.name, 'direct PDF text');
+            } else {
+              // Scanned/image-only PDF -> OCR up to 4 pages sequentially and merge text!
+              const ocrPages = Math.min(pdf.numPages, 4);
+              let mergedOcr = '';
+              let lowestConf = 100;
+              for (let p = 1; p <= ocrPages; p++) {
+                progressPct.textContent = `Scanned PDF — reading page ${p} of ${ocrPages}...`;
+                progressBar.style.width = Math.round(15 + ((p - 1) / ocrPages) * 80) + '%';
+                const pg = await pdf.getPage(p);
+                const viewport = pg.getViewport({ scale: 2.0 });
+                const c = document.createElement('canvas');
+                c.width = viewport.width; c.height = viewport.height;
+                await pg.render({ canvasContext: c.getContext('2d'), viewport }).promise;
+                const dataUrl = c.toDataURL('image/png');
+                if (p === 1) {
+                  currentUploadUrl = dataUrl;
+                  thumbImg.src = currentUploadUrl;
+                  thumbImg.classList.remove('hidden');
+                  fileIcon.classList.add('hidden');
+                  document.getElementById('btnViewFullUpload').classList.remove('hidden');
+                  const sharp = await checkImageSharpness(dataUrl);
+                  if (sharp.isBlurry) {
+                    showBlurWarning('Page 1 of this scanned PDF looks blurry — please double-check all dollar amounts below.');
+                  }
+                }
+                if (typeof Tesseract !== 'undefined') {
+                  const res = await Tesseract.recognize(dataUrl, 'eng');
+                  if (res && res.data) {
+                    mergedOcr += (res.data.text || '').trim() + '\n';
+                    if (typeof res.data.confidence === 'number') {
+                      lowestConf = Math.min(lowestConf, Math.round(res.data.confidence));
+                    }
+                  }
+                }
+              }
+              progressWrap.classList.add('hidden');
+              if (lowestConf < 68) {
+                showBlurWarning(`Low readability detected (${lowestConf}% confidence) on scanned PDF — double-check every dollar amount.`);
+              }
+              applyParsedText(mergedOcr.trim(), file.name, `OCR (${ocrPages} page${ocrPages === 1 ? '' : 's'})`);
+            }
+          } catch (pdfErr) {
+            progressWrap.classList.add('hidden');
+            document.getElementById('ocrStatusText').textContent = 'Could not read this PDF (it may be password-protected). Try uploading a clear screenshot or photo.';
+            status.innerHTML = `<i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> PDF read failed`;
+          }
+        } else {
+          progressWrap.classList.add('hidden');
+          document.getElementById('ocrStatusText').textContent = 'PDF reader could not load. Please upload a PNG/JPG screenshot of your bill.';
+        }
       } else {
         thumbImg.src = '';
         thumbImg.classList.add('hidden');
         fileIcon.classList.remove('hidden');
         document.getElementById('btnViewFullUpload').classList.add('hidden');
         document.getElementById('ocrProgressWrap').classList.add('hidden');
-        document.getElementById('ocrStatusText').innerHTML = 'For automatic text scanning in the browser, upload a <strong class="text-ink">photo (PNG/JPG)</strong> of your bill or a <strong class="text-ink">TXT/CSV</strong> export.';
-        status.innerHTML = `<i data-lucide="info" class="w-3.5 h-3.5"></i> Upload JPG/PNG for auto-scan`;
+        document.getElementById('ocrStatusText').innerHTML = 'Upload a <strong class="text-ink">PDF</strong>, <strong class="text-ink">photo (PNG/JPG)</strong>, or <strong class="text-ink">CSV/TXT</strong> bill.';
+        status.innerHTML = `<i data-lucide="info" class="w-3.5 h-3.5"></i> Unsupported file format`;
       }
       if (window.lucide) lucide.createIcons();
       document.getElementById('fileInput').value = '';
@@ -1305,7 +2015,45 @@
           generateDisputeText();
         });
       });
-      document.getElementById('selTone').addEventListener('change', e => { state.disputeTone = e.target.value; generateDisputeText(); });
+      document.getElementById('selTone').addEventListener('change', e => { state.disputeTone = e.target.value; syncTonePills(); generateDisputeText(); });
+      document.querySelectorAll('.tone-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.disputeTone = btn.getAttribute('data-tone');
+          syncTonePills();
+          generateDisputeText();
+        });
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+      });
+      document.querySelectorAll('.cov-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.coverageMode = btn.getAttribute('data-coverage');
+          renderCoverageTip();
+        });
+      });
+      const btnDup = document.getElementById('btnViewDuplicates');
+      if (btnDup) {
+        btnDup.addEventListener('click', () => {
+          state.statusFilter = 'duplicate';
+          switchTab('items');
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            const active = b.getAttribute('data-filter') === 'duplicate';
+            b.className = active
+              ? 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-sage-600 text-white transition-colors'
+              : 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 text-muted hover:text-ink transition-colors';
+          });
+          renderItems();
+        });
+      }
+      const btnClearHist = document.getElementById('btnClearHistory');
+      if (btnClearHist) {
+        btnClearHist.addEventListener('click', () => {
+          try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+          renderHistory();
+          showToast(state.lang === 'es' ? 'Historial borrado' : 'All saved history cleared');
+        });
+      }
 
       document.querySelectorAll('.dtype-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1452,6 +2200,7 @@
       document.getElementById('btnZoomUpload').addEventListener('click', openLightbox);
       document.getElementById('btnViewFullUpload').addEventListener('click', openLightbox);
       document.getElementById('btnToggleOcrText').addEventListener('click', () => document.getElementById('ocrRawWrap').classList.toggle('hidden'));
+      document.getElementById('btnRetakePhoto').addEventListener('click', () => fileInput.click());
       document.getElementById('btnBackHome').addEventListener('click', () => {
         showHomeView();
       });
@@ -1469,105 +2218,12 @@
       document.getElementById('btnCloseLightbox').addEventListener('click', () => lb.classList.add('hidden'));
       lb.addEventListener('click', e => { if (e.target === lb) lb.classList.add('hidden'); });
 
-      const syncPaywall = () => {
-        const locked = !state.isDisputeUnlocked;
-        document.getElementById('disputePaywall').classList.toggle('hidden', !locked);
-        document.getElementById('disputeUnlockedContent').classList.toggle('hidden', locked);
-        const lockIcon = document.getElementById('disputeTabLock');
-        if (lockIcon) lockIcon.classList.toggle('hidden', !locked);
-      };
-
-      const checkoutModal = document.getElementById('checkoutModal');
-      const closeCheckout = () => checkoutModal.classList.add('hidden');
-      const unlockStorageKey = 'clearbill_unlocked_v1';
-
-      const unlockDispute = (msg) => {
-        state.isDisputeUnlocked = true;
-        try { localStorage.setItem(unlockStorageKey, '1'); } catch (e) {}
-        closeCheckout();
-        syncPaywall();
-        generateDisputeText();
-        if (msg) showToast(msg);
-      };
-
-      // Restore unlocked state & verify Stripe redirect (?paid=1&session_id=...)
-      try {
-        if (localStorage.getItem(unlockStorageKey) === '1') state.isDisputeUnlocked = true;
-      } catch (e) {}
-
-      (async () => {
-        const params = new URLSearchParams(window.location.search);
-        const sessionId = params.get('session_id');
-        if (params.get('paid') === '1' && sessionId) {
-          try {
-            const res = await fetch(`/.netlify/functions/verify-session?session_id=${encodeURIComponent(sessionId)}`);
-            if (res.ok) {
-              const data = await res.json();
-              if (data.paid) {
-                unlockDispute('Payment verified · dispute kit unlocked');
-                switchTab('dispute');
-                window.history.replaceState({}, document.title, window.location.pathname);
-              }
-            }
-          } catch (e) {
-            showToast('Could not verify payment session');
-          }
-        } else if (params.get('canceled') === '1') {
-          showToast('Checkout canceled — no charge was made');
-          window.history.replaceState({}, document.title, window.location.pathname);
-        }
-      })();
-
-      document.getElementById('btnOpenCheckout').addEventListener('click', () => {
-        checkoutModal.classList.remove('hidden');
-        if (window.lucide) lucide.createIcons();
-      });
-      document.getElementById('btnCloseCheckout').addEventListener('click', closeCheckout);
-      checkoutModal.addEventListener('click', e => { if (e.target === checkoutModal) closeCheckout(); });
-
-      document.getElementById('btnStripeCheckout').addEventListener('click', async () => {
-        const btn = document.getElementById('btnStripeCheckout');
-        const note = document.getElementById('checkoutNote');
-        const origHtml = btn.innerHTML;
-        btn.disabled = true;
-        btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Opening Stripe...`;
-        if (window.lucide) lucide.createIcons();
-
-        try {
-          const res = await fetch('/.netlify/functions/create-checkout-session', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              accountNo: state.patientInfo.accountNo || '',
-              hospital: state.patientInfo.hospital || ''
-            })
-          });
-          let data = {};
-          try { data = await res.json(); } catch (e) {}
-          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-          if (data && data.url) {
-            window.location.href = data.url;
-            return;
-          }
-          throw new Error('Missing checkout URL');
-        } catch (err) {
-          btn.disabled = false;
-          btn.innerHTML = origHtml;
-          if (window.lucide) lucide.createIcons();
-          note.textContent = `Stripe error: ${err.message || 'Could not reach server'}`;
-          showToast('Checkout could not start');
-        }
-      });
-
-
-
-
-
-
-
-      syncPaywall();
+      try { localStorage.removeItem('clearbill_unlocked_v1'); } catch (e) {}
       syncInputs();
       renderTerms();
+      renderCoverageTip();
+      syncTonePills();
+      renderHistory();
       refreshAll();
     });
   </script>
