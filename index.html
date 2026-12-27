@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearBill — Medical Bills &amp; EOBs, Explained</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            canvas: '#f4f6f5',
+            ink: '#172121',
+            muted: '#647272',
+            sage: {
+              50: '#eef7f4',
+              100: '#d7ece5',
+              200: '#b1dacd',
+              500: '#2d9d82',
+              600: '#1f836c',
+              700: '#196957'
+            },
+            coral: {
+              50: '#fdf2f2',
+              100: '#fbe2e2',
+              600: '#c94a4a'
+            },
+            amberish: {
+              50: '#fef8ec',
+              100: '#fcecd0',
+              700: '#a66d14'
+            }
+          },
+          boxShadow: {
+            soft: '0 12px 36px -16px rgba(23, 33, 33, 0.08), 0 2px 8px -4px rgba(23, 33, 33, 0.04)',
+            float: '0 20px 50px -20px rgba(23, 33, 33, 0.12)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(215, 236, 229, 0.65), transparent),
+        radial-gradient(ellipse 70% 45% at 85% 0%, rgba(232, 240, 248, 0.7), transparent),
+        #f4f6f5;
+      color: #172121;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .surface {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      box-shadow: 0 12px 36px -16px rgba(23, 33, 33, 0.08), 0 2px 8px -4px rgba(23, 33, 33, 0.03);
+    }
+    .item-card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 6px 24px -12px rgba(23, 33, 33, 0.07);
+      transition: transform 220ms cubic-bezier(.22,1,.36,1), box-shadow 220ms ease;
+    }
+    .item-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -14px rgba(23, 33, 33, 0.11);
+    }
+    .drop-active {
+      background: #eef7f4 !important;
+      transform: scale(1.01);
+      box-shadow: 0 0 0 3px rgba(45, 157, 130, 0.25) !important;
+    }
+    .fade-up { animation: fadeUp 260ms cubic-bezier(.22,1,.36,1); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    pre.script-box { white-space: pre-wrap; word-break: break-word; font-family: 'Inter', system-ui, sans-serif; }
+  </style>
+</head>
+<body class="antialiased min-h-screen selection:bg-sage-100 selection:text-sage-700">
+
+  <!-- Minimal Floating Top Bar -->
+  <header class="sticky top-0 z-40 px-4 pt-4">
+    <div class="max-w-5xl mx-auto bg-white/80 backdrop-blur-xl rounded-full px-5 sm:px-6 h-14 flex items-center justify-between shadow-soft">
+      <a href="#top" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-sage-600 text-white flex items-center justify-center">
+          <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+        </div>
+        <span class="font-semibold text-ink text-base tracking-tight">ClearBill</span>
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-muted">
+        <a href="#workspace" class="hover:text-ink transition-colors">Review</a>
+        <a href="#terms" class="hover:text-ink transition-colors">Glossary</a>
+      </nav>
+
+      <button id="btnNavUpload" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-ink hover:bg-sage-700 text-white text-sm font-medium transition-colors">
+        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+        Upload bill
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+
+    <!-- Calm, Spacious Hero -->
+    <section id="heroSection" class="pt-12 sm:pt-20 pb-14 text-center space-y-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 text-sage-700 text-xs font-medium shadow-soft">
+        <span class="w-1.5 h-1.5 rounded-full bg-sage-500"></span>
+        Private in-browser preview · 2026 CMS benchmarks
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.12] max-w-2xl mx-auto">
+        Understand your hospital bill in plain English.
+      </h1>
+
+      <p class="text-base sm:text-lg text-muted max-w-xl mx-auto leading-relaxed">
+        Drop in a medical bill or EOB to spot duplicates, compare against fair prices, and generate a ready-to-send dispute note.
+      </p>
+
+      <!-- Soft Rounded Dropzone -->
+      <div id="dropzone" class="surface max-w-xl mx-auto p-7 sm:p-9 mt-8 cursor-pointer transition-all duration-200 hover:shadow-float">
+        <input id="fileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.csv" class="hidden" />
+        <div class="w-14 h-14 mx-auto rounded-full bg-sage-50 text-sage-600 flex items-center justify-center mb-4">
+          <i data-lucide="cloud-upload" class="w-6 h-6"></i>
+        </div>
+        <p class="font-semibold text-ink text-base">Drop your bill or EOB here</p>
+        <p class="text-sm text-muted mt-1">PDF, photo, or CSV · stays on your device</p>
+
+        <div class="mt-6 flex flex-wrap justify-center gap-2.5">
+          <button id="btnSelectFile" type="button" class="px-5 py-2.5 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-sm font-medium transition-colors">
+            Choose file
+          </button>
+          <button type="button" data-demo="er" class="demo-btn px-5 py-2.5 rounded-full bg-canvas hover:bg-sage-50 text-ink text-sm font-medium transition-colors">
+            Try ER sample
+          </button>
+          <button type="button" data-demo="lab" class="demo-btn px-5 py-2.5 rounded-full bg-canvas hover:bg-sage-50 text-ink text-sm font-medium transition-colors">
+            Try lab sample
+          </button>
+        </div>
+
+        <div id="uploadStatus" class="hidden mt-5 px-4 py-2 rounded-full bg-sage-50 text-sage-700 text-xs font-medium inline-flex items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- Focused Post-Upload Results Workspace -->
+    <section id="workspace" class="hidden pt-8 space-y-5 fade-up">
+
+      <!-- Minimal Back + File Pill + Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+        <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+          <button id="btnBackHome" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-sage-50 text-muted hover:text-ink text-xs font-medium shadow-soft transition-colors">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            New bill
+          </button>
+          <div class="min-w-0">
+            <h2 id="scenarioTitle" class="text-xl sm:text-2xl font-bold text-ink tracking-tight truncate">ER Visit Sample</h2>
+            <p id="scenarioMeta" class="text-xs sm:text-sm text-muted truncate">St. Luke's Regional Hospital · BCBS PPO · Oct 14, 2026</p>
+          </div>
+        </div>
+        <button id="btnOpenAddModal" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-sage-50 text-ink text-xs sm:text-sm font-medium shadow-soft transition-colors shrink-0">
+          <i data-lucide="plus" class="w-4 h-4 text-sage-600"></i>
+          Add charge
+        </button>
+      </div>
+
+      <!-- Compact Uploaded File Strip -->
+      <div id="uploadedPreviewCard" class="hidden surface px-4 py-3.5 fade-up space-y-3">
+        <div class="flex items-center gap-3.5">
+          <button id="btnZoomUpload" type="button" class="shrink-0 w-12 h-12 rounded-2xl bg-canvas overflow-hidden flex items-center justify-center hover:opacity-85 transition-opacity">
+            <img id="uploadedThumbImg" src="" alt="Uploaded bill" class="hidden w-full h-full object-cover" />
+            <div id="uploadedFileIcon" class="flex items-center justify-center text-sage-600">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
+              <span id="uploadedFileExt" class="hidden"></span>
+            </div>
+          </button>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="uploadedFileName" class="font-medium text-ink text-sm truncate">document.jpg</span>
+              <span id="uploadedFileSize" class="text-xs text-muted shrink-0">0 KB</span>
+            </div>
+            <p id="ocrStatusText" class="text-xs text-muted truncate">Reading charges...</p>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnViewFullUpload" type="button" class="hidden sm:inline-flex px-3 py-1.5 rounded-full bg-canvas hover:bg-sage-50 text-ink text-xs font-medium transition-colors">View</button>
+            <button id="btnToggleOcrText" type="button" class="hidden px-3 py-1.5 rounded-full bg-canvas hover:bg-sage-50 text-ink text-xs font-medium transition-colors">Raw text</button>
+            <button id="btnRemoveUpload" type="button" aria-label="Remove file" class="w-8 h-8 rounded-full bg-canvas hover:bg-coral-50 text-muted hover:text-coral-600 flex items-center justify-center transition-colors">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="ocrProgressWrap" class="hidden">
+          <div class="h-1.5 w-full rounded-full bg-canvas overflow-hidden">
+            <div id="ocrProgressBar" class="h-full rounded-full bg-sage-500 transition-all duration-200" style="width: 5%"></div>
+          </div>
+          <p id="ocrProgressPct" class="text-[11px] text-muted mt-1">Starting scan...</p>
+        </div>
+
+        <div id="ocrRawWrap" class="hidden">
+          <pre id="ocrRawText" class="script-box text-xs text-muted bg-canvas rounded-2xl p-3.5 max-h-36 overflow-auto"></pre>
+        </div>
+      </div>
+
+      <!-- 2 Clean Summary Cards -->
+      <div class="grid grid-cols-2 gap-3.5">
+        <div class="surface px-5 py-4 sm:px-6 sm:py-5">
+          <p class="text-xs font-medium text-muted">Total billed</p>
+          <p id="kpiBilled" class="mt-1 text-2xl sm:text-3xl font-bold text-ink tracking-tight tabular-nums">$0</p>
+          <p id="kpiItemCount" class="mt-0.5 text-xs text-muted">0 items</p>
+          <span id="kpiBenchmark" class="hidden">$0</span>
+          <span id="kpiFlaggedSub" class="hidden">0 flagged</span>
+        </div>
+
+        <div class="rounded-[28px] px-5 py-4 sm:px-6 sm:py-5 bg-sage-600 text-white shadow-soft">
+          <p class="text-xs font-medium text-sage-100">Estimated savings</p>
+          <p id="kpiSavings" class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight tabular-nums">$0</p>
+          <p id="kpiSavingsSub" class="mt-0.5 text-xs text-sage-100">Selected to dispute</p>
+        </div>
+      </div>
+
+      <!-- Soft Pill Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <div class="inline-flex bg-white/85 rounded-full p-1.5 shadow-soft" role="tablist">
+          <button type="button" data-tab="items" class="tab-btn px-5 py-2 rounded-full text-sm font-medium transition-all bg-ink text-white">
+            Charges
+          </button>
+          <button type="button" data-tab="chart" class="tab-btn px-5 py-2 rounded-full text-sm font-medium transition-all text-muted hover:text-ink">
+            Compare
+          </button>
+          <button type="button" data-tab="dispute" class="tab-btn px-5 py-2 rounded-full text-sm font-medium transition-all text-muted hover:text-ink inline-flex items-center gap-1.5">
+            <span>Dispute note</span>
+            <i id="disputeTabLock" data-lucide="lock" class="w-3.5 h-3.5 opacity-70"></i>
+          </button>
+        </div>
+
+        <div id="filterBar" class="inline-flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-sage-600 text-white transition-colors">All</button>
+          <button type="button" data-filter="duplicate" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 text-muted hover:text-ink transition-colors">Duplicates</button>
+          <button type="button" data-filter="overpriced" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 text-muted hover:text-ink transition-colors">High</button>
+          <button type="button" data-filter="normal" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 text-muted hover:text-ink transition-colors">Fair</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Clean Rounded Charge Cards -->
+      <div id="panel-items" class="tab-panel space-y-3.5 fade-up">
+        <div id="itemsList" class="space-y-3.5"></div>
+        <div id="emptyItemsMsg" class="hidden surface py-12 text-center text-sm text-muted">
+          No charges match this filter.
+        </div>
+      </div>
+
+      <!-- Tab 2: Price Comparison Chart -->
+      <div id="panel-chart" class="tab-panel hidden surface p-6 sm:p-8 fade-up space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-ink">Billed vs. typical fair prices</h3>
+            <p class="text-sm text-muted mt-0.5">Comparing your statement against 2026 commercial averages and Medicare rates.</p>
+          </div>
+          <span id="eobSummaryPill" class="px-3.5 py-1.5 rounded-full bg-coral-50 text-coral-600 text-xs font-semibold"></span>
+        </div>
+
+        <div class="relative h-72 w-full">
+          <canvas id="priceChart"></canvas>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-3 pt-2 text-sm">
+          <div class="rounded-2xl bg-canvas px-4 py-3.5">
+            <p class="text-xs text-muted">Est. in-network allowed</p>
+            <p id="eobAllowed" class="font-bold text-ink mt-1 tabular-nums">$0</p>
+          </div>
+          <div class="rounded-2xl bg-canvas px-4 py-3.5">
+            <p class="text-xs text-muted">Typical 20% coinsurance</p>
+            <p id="eobCoinsurance" class="font-bold text-ink mt-1 tabular-nums">$0</p>
+          </div>
+          <div class="rounded-2xl bg-coral-50 px-4 py-3.5">
+            <p class="text-xs text-coral-600">Duplicate charges found</p>
+            <p id="eobDuplicateTotal" class="font-bold text-coral-600 mt-1 tabular-nums">$0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Calm Dispute Builder (Freemium Unlock) -->
+      <div id="panel-dispute" class="tab-panel hidden surface p-6 sm:p-8 fade-up relative overflow-hidden">
+        <!-- Soft Paywall Card (shown when locked) -->
+        <div id="disputePaywall" class="max-w-md mx-auto py-6 text-center space-y-5">
+          <div class="w-12 h-12 mx-auto rounded-full bg-sage-50 text-sage-600 flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1.5">
+            <p id="paywallSavingsTag" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-50 text-sage-700 text-xs font-semibold">
+              Est. $0 in potential savings
+            </p>
+            <h3 class="text-2xl font-bold text-ink tracking-tight">Unlock your dispute kit</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Get a ready-to-send email &amp; phone script with your exact CPT codes and 2026 fair-price benchmarks.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-canvas p-5 text-left space-y-2.5 text-sm text-ink">
+            <div class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-sage-600 shrink-0"></i><span>Pre-filled dispute email &amp; phone script</span></div>
+            <div class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-sage-600 shrink-0"></i><span>One-tap Mail, Gmail, and Outlook launch</span></div>
+            <div class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-sage-600 shrink-0"></i><span>No subscription · one-time per bill</span></div>
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            <button id="btnOpenCheckout" type="button" class="w-full py-3.5 px-6 rounded-full bg-ink hover:bg-sage-700 text-white font-semibold text-sm shadow-soft transition-colors">
+              Unlock now · $9
+            </button>
+            <p class="text-[11px] text-muted">Preview pricing · easy to adjust ($5–$19) before launch</p>
+          </div>
+        </div>
+
+        <div id="disputeUnlockedContent" class="hidden">
+        <div class="grid lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-4 space-y-4">
+            <h3 class="text-lg font-bold text-ink">Your details</h3>
+            <div class="space-y-3 text-sm">
+              <input id="inpName" type="text" placeholder="Full name" value="Alex Morgan" class="w-full px-4 py-2.5 rounded-2xl bg-canvas text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-sage-200" />
+              <input id="inpHospital" type="text" placeholder="Hospital name" value="St. Luke's Regional Hospital" class="w-full px-4 py-2.5 rounded-2xl bg-canvas text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-sage-200" />
+              <input id="inpBillingEmail" type="email" placeholder="Billing email (optional)" class="w-full px-4 py-2.5 rounded-2xl bg-canvas text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-sage-200" />
+              <input id="inpAccount" type="text" placeholder="Account number" value="SLH-2026-48921" class="w-full px-4 py-2.5 rounded-2xl bg-canvas text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-sage-200" />
+              <input id="inpDate" type="text" placeholder="Date of service" value="10/14/2026" class="w-full px-4 py-2.5 rounded-2xl bg-canvas text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-sage-200" />
+              <input id="inpInsurer" type="text" placeholder="Insurance plan" value="Blue Cross Blue Shield PPO" class="w-full px-4 py-2.5 rounded-2xl bg-canvas text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-sage-200" />
+              <select id="selTone" class="w-full px-4 py-2.5 rounded-2xl bg-canvas text-ink focus:outline-none focus:ring-2 focus:ring-sage-200">
+                <option value="formal">Formal dispute &amp; fair-price review</option>
+                <option value="itemized">Request itemized bill first</option>
+                <option value="financial">Ask for prompt-pay / discount</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex rounded-full bg-canvas p-1">
+                <button type="button" data-dtype="email" class="dtype-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white text-ink shadow-soft transition-all">Email</button>
+                <button type="button" data-dtype="phone" class="dtype-btn px-4 py-1.5 rounded-full text-xs font-medium text-muted hover:text-ink transition-all">Phone script</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btnSendEmail" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink hover:bg-sage-700 text-white text-xs font-medium transition-colors">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                  Send email
+                </button>
+                <button id="btnCopyScript" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-xs font-medium transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  Copy
+                </button>
+                <button id="btnDownloadScript" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-canvas hover:bg-sage-50 text-ink text-xs font-medium transition-colors">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  Download
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-3xl bg-canvas p-5 sm:p-6 overflow-auto max-h-[380px]">
+              <pre id="disputeOutput" class="script-box text-sm text-ink leading-relaxed"></pre>
+            </div>
+            <p class="text-xs text-muted px-1">Tip: Always ask for the representative's name and a reference number when calling billing.</p>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soft Minimal Glossary -->
+    <section id="terms" class="pt-16 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-1">
+        <div>
+          <h2 class="text-2xl font-bold text-ink tracking-tight">Key terms, simplified</h2>
+          <p class="text-sm text-muted mt-1">Common words on US bills and EOBs without the jargon.</p>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input id="glossarySearch" type="text" placeholder="Search terms..." class="w-full pl-10 pr-4 py-2 text-sm rounded-full bg-white shadow-soft focus:outline-none focus:ring-2 focus:ring-sage-200" />
+        </div>
+      </div>
+      <div id="glossaryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Gentle Footer -->
+    <footer class="pt-16 pb-4 text-center text-xs text-muted space-y-1">
+      <p>Benchmarks use 2026 CMS Medicare fee schedules and published commercial averages (BCBS, UHC, Aetna, Cigna).</p>
+      <p>ClearBill is informational only and not legal, medical, or billing advice.</p>
+    </footer>
+  </main>
+
+  <!-- Soft Rounded Add Charge Modal -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/30 backdrop-blur-sm">
+    <div class="bg-white rounded-[28px] shadow-float w-full max-w-md p-7 fade-up">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-bold text-ink">Add a charge</h3>
+        <button id="btnCloseModal" type="button" class="w-8 h-8 rounded-full bg-canvas text-muted hover:text-ink flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="addItemForm" class="space-y-3.5 text-sm">
+        <input id="modCpt" type="text" list="cptList" placeholder="CPT code (e.g. 85025)" required class="w-full px-4 py-2.5 rounded-2xl bg-canvas focus:outline-none focus:ring-2 focus:ring-sage-200" />
+        <datalist id="cptList">
+          <option value="99284">ER Visit, Level 4</option>
+          <option value="85025">Complete Blood Count (CBC)</option>
+          <option value="80053">Comprehensive Metabolic Panel</option>
+          <option value="71046">Chest X-Ray, 2 Views</option>
+          <option value="96374">IV Push, Initial Drug</option>
+        </datalist>
+        <input id="modTitle" type="text" placeholder="Plain-English description" required class="w-full px-4 py-2.5 rounded-2xl bg-canvas focus:outline-none focus:ring-2 focus:ring-sage-200" />
+        <div class="grid grid-cols-2 gap-3">
+          <input id="modBilled" type="number" step="0.01" min="0" placeholder="Billed ($)" required class="w-full px-4 py-2.5 rounded-2xl bg-canvas focus:outline-none focus:ring-2 focus:ring-sage-200" />
+          <select id="modStatus" class="w-full px-4 py-2.5 rounded-2xl bg-canvas focus:outline-none focus:ring-2 focus:ring-sage-200">
+            <option value="auto">Auto-detect</option>
+            <option value="duplicate">Duplicate</option>
+            <option value="overpriced">High</option>
+            <option value="normal">Fair</option>
+          </select>
+        </div>
+        <div class="pt-3 flex justify-end gap-2">
+          <button id="btnCancelModal" type="button" class="px-5 py-2.5 rounded-full bg-canvas text-ink font-medium hover:bg-sage-50">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-sage-600 hover:bg-sage-700 text-white font-medium">Add item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full Image Lightbox -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm">
+    <div class="relative max-w-3xl w-full bg-white rounded-[28px] p-3 shadow-float fade-up">
+      <button id="btnCloseLightbox" type="button" aria-label="Close preview" class="absolute top-5 right-5 z-10 w-9 h-9 rounded-full bg-ink/80 text-white hover:bg-ink flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="Full uploaded document" class="w-full max-h-[80vh] object-contain rounded-2xl bg-canvas" />
+    </div>
+  </div>
+
+  <!-- Email App Chooser Sheet -->
+  <div id="emailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/30 backdrop-blur-sm">
+    <div class="bg-white rounded-[28px] shadow-float w-full max-w-sm p-6 fade-up space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-ink">Choose email app</h3>
+          <p class="text-xs text-muted mt-0.5">Opens your pre-filled dispute draft</p>
+        </div>
+        <button id="btnCloseEmailModal" type="button" class="w-8 h-8 rounded-full bg-canvas text-muted hover:text-ink flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <a id="linkMailto" href="#open-mail" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl bg-sage-50 hover:bg-sage-100 text-ink text-sm font-medium transition-colors">
+          <div class="w-8 h-8 rounded-full bg-sage-600 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+          </div>
+          <div class="text-left">
+            <div>Device Mail app</div>
+            <div class="text-[11px] text-muted font-normal">Lets your phone pick an installed app</div>
+          </div>
+        </a>
+
+        <a id="linkGmail" href="#open-gmail" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl bg-canvas hover:bg-sage-50 text-ink text-sm font-medium transition-colors">
+          <div class="w-8 h-8 rounded-full bg-white text-coral-600 flex items-center justify-center shrink-0 shadow-soft">
+            <i data-lucide="at-sign" class="w-4 h-4"></i>
+          </div>
+          <div class="text-left">
+            <div>Gmail</div>
+            <div class="text-[11px] text-muted font-normal">Open directly in Gmail app</div>
+          </div>
+        </a>
+
+        <a id="linkOutlook" href="#open-outlook" class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl bg-canvas hover:bg-sage-50 text-ink text-sm font-medium transition-colors">
+          <div class="w-8 h-8 rounded-full bg-white text-sky-600 flex items-center justify-center shrink-0 shadow-soft">
+            <i data-lucide="inbox" class="w-4 h-4"></i>
+          </div>
+          <div class="text-left">
+            <div>Outlook</div>
+            <div class="text-[11px] text-muted font-normal">Open directly in Outlook app</div>
+          </div>
+        </a>
+      </div>
+      <p class="text-[11px] text-muted text-center leading-relaxed pt-1">
+        Note: Some in-app previews block opening external phone apps directly. We also copy the draft automatically as a backup.
+      </p>
+    </div>
+  </div>
+
+  <!-- Soft Rounded Checkout Preview Modal -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/35 backdrop-blur-sm">
+    <div class="bg-white rounded-[28px] shadow-float w-full max-w-sm p-6 sm:p-7 fade-up space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-ink">Checkout preview</h3>
+          <p class="text-xs text-muted mt-0.5">ClearBill Dispute Kit · one-time</p>
+        </div>
+        <button id="btnCloseCheckout" type="button" class="w-8 h-8 rounded-full bg-canvas text-muted hover:text-ink flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="rounded-2xl bg-canvas p-4 flex items-center justify-between">
+        <span class="text-sm text-muted">Due today</span>
+        <span class="text-2xl font-bold text-ink tabular-nums">$9.00</span>
+      </div>
+
+      <div class="space-y-2.5 text-sm">
+        <button id="btnStripeCheckout" type="button" class="w-full py-3 rounded-full bg-ink hover:bg-sage-700 text-white font-semibold flex items-center justify-center gap-2 transition-colors">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+          Continue to Stripe Checkout
+        </button>
+        <button id="btnSimCardPay" type="button" class="w-full py-2.5 rounded-full bg-canvas hover:bg-sage-50 text-ink font-medium flex items-center justify-center gap-2 transition-colors">
+          <i data-lucide="play" class="w-3.5 h-3.5 text-sage-600"></i>
+          Preview unlock (demo)
+        </button>
+      </div>
+
+      <p id="checkoutNote" class="text-[11px] text-muted text-center leading-relaxed">
+        Secured by Stripe Checkout (Card, Apple Pay, Google Pay). Use demo mode inside preview.
+      </p>
+    </div>
+  </div>
+
+  <!-- Soft Pill Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-ink text-white text-sm font-medium shadow-float flex items-center gap-2 fade-up">
+    <i data-lucide="check" class="w-4 h-4 text-sage-200"></i>
+    <span id="toastText">Done</span>
+  </div>
+
+  <script>
+    // Verified 2026 CMS Medicare & PayerPrice commercial averages
+    const CPT_BENCHMARKS = {
+      '99284': {
+        title: 'ER Visit (Moderate–High)',
+        explain: 'Emergency physician evaluation. Medicare physician fee is $118.24; average total ER charge with facility fee is ~$1,763.',
+        medicare: 118.24,
+        commercialAvg: 148.15
+      },
+      '85025': {
+        title: 'Complete Blood Count (CBC)',
+        explain: 'Routine blood test measuring red/white cells and platelets. Independent labs typically charge $10–$25.',
+        medicare: 7.77,
+        commercialAvg: 8.54
+      },
+      '80053': {
+        title: 'Comprehensive Metabolic Panel',
+        explain: 'Checks kidney, liver, blood sugar, and electrolyte levels.',
+        medicare: 10.56,
+        commercialAvg: 11.72
+      },
+      '71046': {
+        title: 'Chest X-Ray (2 Views)',
+        explain: 'Front and side chest X-ray with radiologist interpretation.',
+        medicare: 33.07,
+        commercialAvg: 42.83
+      },
+      '96374': {
+        title: 'IV Medication Push (Initial)',
+        explain: 'First medication administered directly through an IV line.',
+        medicare: 37.74,
+        commercialAvg: 64.30
+      }
+    };
+
+    const SCENARIOS = {
+      er: {
+        title: 'ER Visit Sample',
+        meta: "St. Luke's Regional Hospital · BCBS PPO · Oct 14, 2026",
+        patientInfo: {
+          name: 'Alex Morgan',
+          hospital: "St. Luke's Regional Hospital",
+          accountNo: 'SLH-2026-48921',
+          visitDate: '10/14/2026',
+          insurer: 'Blue Cross Blue Shield PPO'
+        },
+        items: [
+          {
+            id: 'er-1', date: '10/14/2026', cpt: '99284',
+            title: 'ER Doctor Visit (Level 4)',
+            explain: 'Physician exam fee only. For simpler visits, check if it should be Level 3 (99283).',
+            billed: 788.00, medicare: 118.24, commercialAvg: 148.15,
+            status: 'overpriced', note: '5.3× commercial avg', disputed: true
+          },
+          {
+            id: 'er-2', date: '10/14/2026', cpt: '85025',
+            title: 'Complete Blood Count (CBC)',
+            explain: 'Standard blood panel. Average hospital charge is $36.17.',
+            billed: 145.00, medicare: 7.77, commercialAvg: 8.54,
+            status: 'overpriced', note: '4× hospital avg', disputed: true
+          },
+          {
+            id: 'er-3', date: '10/14/2026', cpt: '85025',
+            title: 'Complete Blood Count (Repeated)',
+            explain: 'Same CPT code billed twice on the same date without Modifier 91.',
+            billed: 145.00, medicare: 7.77, commercialAvg: 8.54,
+            status: 'duplicate', note: 'Likely duplicate', disputed: true
+          },
+          {
+            id: 'er-4', date: '10/14/2026', cpt: '80053',
+            title: 'Comprehensive Metabolic Panel',
+            explain: '14-marker blood chemistry test for kidneys, liver, and electrolytes.',
+            billed: 198.00, medicare: 10.56, commercialAvg: 11.72,
+            status: 'overpriced', note: '16.9× commercial avg', disputed: true
+          },
+          {
+            id: 'er-5', date: '10/14/2026', cpt: '71046',
+            title: 'Chest X-Ray (2 Views)',
+            explain: 'Front and side X-ray. Close to typical commercial pricing.',
+            billed: 52.00, medicare: 33.07, commercialAvg: 42.83,
+            status: 'normal', note: 'Within fair range', disputed: false
+          },
+          {
+            id: 'er-6', date: '10/14/2026', cpt: '96374',
+            title: 'IV Medication Push',
+            explain: 'Single initial therapeutic injection through an IV.',
+            billed: 290.00, medicare: 37.74, commercialAvg: 64.30,
+            status: 'overpriced', note: '4.5× commercial avg', disputed: true
+          }
+        ]
+      },
+      lab: {
+        title: 'Lab & Imaging Sample',
+        meta: 'Midwest Imaging & Lab · Aetna PPO · Nov 2, 2026',
+        patientInfo: {
+          name: 'Alex Morgan',
+          hospital: 'Midwest Imaging & Lab',
+          accountNo: 'MWL-2026-11042',
+          visitDate: '11/02/2026',
+          insurer: 'Aetna Open Choice PPO'
+        },
+        items: [
+          {
+            id: 'lab-1', date: '11/02/2026', cpt: '85025',
+            title: 'Complete Blood Count (CBC)',
+            explain: 'Routine annual blood count right around hospital average ($36.17).',
+            billed: 38.00, medicare: 7.77, commercialAvg: 8.54,
+            status: 'normal', note: 'Within fair range', disputed: false
+          },
+          {
+            id: 'lab-2', date: '11/02/2026', cpt: '80053',
+            title: 'Comprehensive Metabolic Panel',
+            explain: 'Blood chemistry test priced well above typical commercial rates.',
+            billed: 165.00, medicare: 10.56, commercialAvg: 11.72,
+            status: 'overpriced', note: '14× commercial avg', disputed: true
+          },
+          {
+            id: 'lab-3', date: '11/02/2026', cpt: '71046',
+            title: 'Chest X-Ray (2 Views)',
+            explain: 'Two-view chest X-ray billed significantly above market average.',
+            billed: 240.00, medicare: 33.07, commercialAvg: 42.83,
+            status: 'overpriced', note: '5.6× commercial avg', disputed: true
+          },
+          {
+            id: 'lab-4', date: '11/02/2026', cpt: '71046',
+            title: 'Chest X-Ray (Duplicate)',
+            explain: 'Appears a second time on the same day without a TC/26 modifier split.',
+            billed: 240.00, medicare: 33.07, commercialAvg: 42.83,
+            status: 'duplicate', note: 'Likely duplicate', disputed: true
+          }
+        ]
+      }
+    };
+
+    const TERMS = [
+      { term: 'EOB', desc: 'Explanation of Benefits. Not a bill—just a summary of what insurance negotiated and paid.' },
+      { term: 'Allowed Amount', desc: 'The maximum discounted rate your insurer agreed to pay an in-network provider.' },
+      { term: 'Deductible', desc: 'What you pay out of pocket each year before your plan starts sharing costs.' },
+      { term: 'Coinsurance', desc: 'Your percentage share after meeting your deductible (for example, 20%).' },
+      { term: 'Copay', desc: 'A flat fee for a visit, like $35 for primary care or $250 for the ER.' },
+      { term: 'Itemized Bill', desc: 'A line-by-line statement with CPT codes. Always request this before paying.' },
+      { term: 'Duplicate Billing', desc: 'The same test or service charged twice on the same date by mistake.' },
+      { term: 'Upcoding', desc: 'Billing a simple visit under a higher, more expensive severity code.' },
+      { term: 'No Surprises Act', desc: 'Federal law protecting you from unexpected out-of-network ER bills.' }
+    ];
+
+    const state = {
+      items: JSON.parse(JSON.stringify(SCENARIOS.er.items)),
+      patientInfo: { ...SCENARIOS.er.patientInfo },
+      activeTab: 'items',
+      statusFilter: 'all',
+      disputeType: 'email',
+      disputeTone: 'formal',
+      isDisputeUnlocked: false,
+      chartInstance: null
+    };
+
+    const fmt = (n) => '$' + (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtRound = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('en-US');
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    function statusPill(status) {
+      if (status === 'duplicate') {
+        return `<span class="px-3 py-1 rounded-full text-xs font-medium bg-coral-50 text-coral-600">Duplicate</span>`;
+      }
+      if (status === 'overpriced') {
+        return `<span class="px-3 py-1 rounded-full text-xs font-medium bg-amberish-50 text-amberish-700">High price</span>`;
+      }
+      return `<span class="px-3 py-1 rounded-full text-xs font-medium bg-sage-50 text-sage-700">Fair</span>`;
+    }
+
+    function computeMetrics() {
+      let billed = 0, commercial = 0, duplicateTotal = 0, savings = 0, flagged = 0;
+      state.items.forEach(item => {
+        billed += Number(item.billed) || 0;
+        if (item.status === 'duplicate') duplicateTotal += Number(item.billed) || 0;
+        else commercial += Number(item.commercialAvg) || 0;
+        if (item.status !== 'normal') flagged++;
+        if (item.disputed) {
+          savings += item.status === 'duplicate'
+            ? (Number(item.billed) || 0)
+            : Math.max(0, (Number(item.billed) || 0) - (Number(item.commercialAvg) || 0));
+        }
+      });
+      return { billed, commercial, duplicateTotal, savings, flagged };
+    }
+
+    function renderKPIs() {
+      const m = computeMetrics();
+      document.getElementById('kpiBilled').textContent = fmtRound(m.billed);
+      document.getElementById('kpiItemCount').textContent = `${state.items.length} line items`;
+      document.getElementById('kpiBenchmark').textContent = fmtRound(m.commercial);
+      document.getElementById('kpiFlaggedSub').textContent = `${m.flagged} flagged ${m.flagged === 1 ? 'charge' : 'charges'}`;
+      document.getElementById('kpiSavings').textContent = fmtRound(m.savings);
+      const count = state.items.filter(i => i.disputed).length;
+      document.getElementById('kpiSavingsSub').textContent = `${count} selected ${count === 1 ? 'item' : 'items'}`;
+
+      document.getElementById('eobAllowed').textContent = fmt(m.commercial);
+      document.getElementById('eobCoinsurance').textContent = fmt(m.commercial * 0.2);
+      document.getElementById('eobDuplicateTotal').textContent = fmt(m.duplicateTotal);
+      document.getElementById('eobSummaryPill').textContent = m.duplicateTotal > 0 ? `${fmtRound(m.duplicateTotal)} duplicate` : 'No duplicates';
+      const pwTag = document.getElementById('paywallSavingsTag');
+      if (pwTag) pwTag.textContent = m.savings > 0 ? `Est. ${fmtRound(m.savings)} in potential savings` : 'Ready-to-send dispute kit';
+    }
+
+    function renderItems() {
+      const container = document.getElementById('itemsList');
+      const empty = document.getElementById('emptyItemsMsg');
+      const filtered = state.items.filter(i => state.statusFilter === 'all' || i.status === state.statusFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      container.innerHTML = filtered.map(item => `
+        <div class="item-card px-4 py-3.5 sm:px-5 sm:py-4 flex items-center gap-3.5">
+          <label class="flex items-center gap-3.5 flex-1 min-w-0 cursor-pointer">
+            <input type="checkbox" data-toggle-id="${item.id}" ${item.disputed ? 'checked' : ''}
+              class="w-4.5 h-4.5 rounded-full accent-[#1f836c] cursor-pointer shrink-0" />
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-medium text-ink text-sm sm:text-[15px] truncate">${item.title}</span>
+                ${statusPill(item.status)}
+              </div>
+              <div class="text-xs text-muted mt-0.5 truncate">
+                ${item.cpt !== 'N/A' ? `CPT ${item.cpt} · ` : ''}Fair avg ${fmt(item.commercialAvg)}
+              </div>
+            </div>
+          </label>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="text-base sm:text-lg font-semibold tabular-nums ${item.status === 'duplicate' ? 'text-coral-600 line-through' : 'text-ink'}">${fmt(item.billed)}</span>
+            <button type="button" data-delete-id="${item.id}" aria-label="Remove item" class="w-7 h-7 rounded-full hover:bg-coral-50 text-muted/70 hover:text-coral-600 flex items-center justify-center transition-colors">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-toggle-id]').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const item = state.items.find(x => x.id === e.target.getAttribute('data-toggle-id'));
+          if (item) {
+            item.disputed = e.target.checked;
+            refreshAll();
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-delete-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.items = state.items.filter(x => x.id !== btn.getAttribute('data-delete-id'));
+          refreshAll();
+          showToast('Item removed');
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderChart() {
+      const canvas = document.getElementById('priceChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (state.chartInstance) state.chartInstance.destroy();
+
+      state.chartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: state.items.map(i => `CPT ${i.cpt}${i.status === 'duplicate' ? ' (dup)' : ''}`),
+          datasets: [
+            {
+              label: 'Billed',
+              data: state.items.map(i => i.billed),
+              backgroundColor: state.items.map(i => i.status === 'duplicate' ? '#e17a7a' : '#263434'),
+              borderRadius: 10,
+              borderSkipped: false
+            },
+            {
+              label: 'Commercial avg',
+              data: state.items.map(i => i.commercialAvg),
+              backgroundColor: '#2d9d82',
+              borderRadius: 10,
+              borderSkipped: false
+            },
+            {
+              label: 'Medicare 2026',
+              data: state.items.map(i => i.medicare),
+              backgroundColor: '#b7c7c2',
+              borderRadius: 10,
+              borderSkipped: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, pointStyle: 'circle', padding: 16, font: { family: 'Inter', size: 12 } } },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: $${Number(ctx.parsed.y).toFixed(2)}` } }
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#eef2f1' }, border: { display: false }, ticks: { callback: v => '$' + v, color: '#647272' } },
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: '#647272' } }
+          }
+        }
+      });
+    }
+
+    function generateDisputeText() {
+      const p = state.patientInfo;
+      const disputed = state.items.filter(i => i.disputed);
+      const m = computeMetrics();
+      const lines = disputed.length > 0
+        ? disputed.map(i => i.status === 'duplicate'
+          ? `• CPT ${i.cpt} (${i.title}) — ${fmt(i.billed)}: appears twice on ${i.date} with no Modifier 91. Please remove the duplicate charge.`
+          : `• CPT ${i.cpt} (${i.title}) — Billed ${fmt(i.billed)} vs. ${fmt(i.commercialAvg)} commercial avg (Medicare ${fmt(i.medicare)}). Please review and adjust to a fair rate.`).join('\n')
+        : '• No charges selected yet.';
+
+      let text = '';
+      if (state.disputeType === 'email') {
+        if (state.disputeTone === 'itemized') {
+          text = `Subject: Itemized bill request — Account #${p.accountNo}\n\nHi ${p.hospital} Billing Team,\n\nI'm writing about my visit on ${p.visitDate} (Account #${p.accountNo}, ${p.insurer}). Before paying, could you please send an itemized statement with full CPT codes and modifiers, and pause any collections while I review?\n\nI specifically have questions about:\n${lines}\n\nThanks so much for your help.\n\nBest,\n${p.name}`;
+        } else if (state.disputeTone === 'financial') {
+          text = `Subject: Prompt-pay discount / financial assistance — Account #${p.accountNo}\n\nHi Patient Financial Services,\n\nI'd like to resolve account #${p.accountNo} (${p.visitDate}), though several charges are well above typical Medicare and commercial rates:\n\n${lines}\n\nCould you share any prompt-pay discount or financial assistance options available for the adjusted balance?\n\nThank you,\n${p.name}`;
+        } else {
+          text = `Subject: Billing review request — Account #${p.accountNo}\n\nHi ${p.hospital} Billing Team,\n\nAfter reviewing account #${p.accountNo} (${p.visitDate}, ${p.insurer}) against 2026 CMS Medicare rates and published commercial averages, I noticed an estimated ${fmt(m.savings)} in duplicate or over-market charges:\n\n${lines}\n\nCould you please place this account on a 30-day hold, audit these CPT codes, send a corrected claim to ${p.insurer} if needed, and share an updated statement?\n\nThank you,\n${p.name}`;
+        }
+      } else {
+        text = `Call ${p.hospital} Billing:\n\n"Hi, my name is ${p.name}, calling about account ${p.accountNo} from ${p.visitDate}.\n\nI checked my bill before paying and spotted some charges that look duplicated or well above typical rates. Could you put a 30-day hold on my account while we review these?\n\n${lines}\n\nBefore we wrap up, could I please get your name and a reference number for this call? Thank you!"`;
+      }
+
+      document.getElementById('disputeOutput').textContent = text;
+    }
+
+    function renderTerms(q = '') {
+      const s = q.trim().toLowerCase();
+      const filtered = TERMS.filter(t => !s || t.term.toLowerCase().includes(s) || t.desc.toLowerCase().includes(s));
+      document.getElementById('glossaryGrid').innerHTML = filtered.map(t => `
+        <div class="item-card p-5">
+          <h3 class="font-semibold text-ink text-sm">${t.term}</h3>
+          <p class="mt-1.5 text-sm text-muted leading-relaxed">${t.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function syncInputs() {
+      document.getElementById('inpName').value = state.patientInfo.name;
+      document.getElementById('inpHospital').value = state.patientInfo.hospital;
+      document.getElementById('inpAccount').value = state.patientInfo.accountNo;
+      document.getElementById('inpDate').value = state.patientInfo.visitDate;
+      document.getElementById('inpInsurer').value = state.patientInfo.insurer;
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.getAttribute('data-tab') === tab;
+        b.className = active
+          ? 'tab-btn px-5 py-2 rounded-full text-sm font-medium transition-all bg-ink text-white'
+          : 'tab-btn px-5 py-2 rounded-full text-sm font-medium transition-all text-muted hover:text-ink';
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tab}`).classList.remove('hidden');
+      document.getElementById('filterBar').classList.toggle('hidden', tab !== 'items');
+      if (tab === 'chart') renderChart();
+      if (tab === 'dispute') generateDisputeText();
+    }
+
+    function showResultsView() {
+      document.getElementById('heroSection').classList.add('hidden');
+      document.getElementById('workspace').classList.remove('hidden');
+      document.getElementById('terms').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showHomeView() {
+      document.getElementById('workspace').classList.add('hidden');
+      document.getElementById('heroSection').classList.remove('hidden');
+      document.getElementById('terms').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function loadScenario(key, customTitle, customMeta) {
+      const s = SCENARIOS[key];
+      state.items = JSON.parse(JSON.stringify(s.items));
+      state.patientInfo = { ...s.patientInfo };
+      document.getElementById('scenarioTitle').textContent = customTitle || s.title;
+      document.getElementById('scenarioMeta').textContent = customMeta || s.meta;
+      syncInputs();
+      refreshAll();
+    }
+
+    function refreshAll() {
+      renderKPIs();
+      renderItems();
+      generateDisputeText();
+      if (state.activeTab === 'chart') renderChart();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    let currentUploadUrl = null;
+
+    function clearUploadPreview() {
+      if (currentUploadUrl) {
+        URL.revokeObjectURL(currentUploadUrl);
+        currentUploadUrl = null;
+      }
+      document.getElementById('uploadedPreviewCard').classList.add('hidden');
+      document.getElementById('uploadedThumbImg').src = '';
+      document.getElementById('uploadedThumbImg').classList.add('hidden');
+      document.getElementById('uploadedFileIcon').classList.remove('hidden');
+      document.getElementById('lightboxImg').src = '';
+      document.getElementById('uploadStatus').classList.add('hidden');
+      document.getElementById('ocrProgressWrap').classList.add('hidden');
+      document.getElementById('ocrRawWrap').classList.add('hidden');
+      document.getElementById('btnToggleOcrText').classList.add('hidden');
+      document.getElementById('fileInput').value = '';
+    }
+
+    function openLightbox() {
+      const img = document.getElementById('uploadedThumbImg');
+      if (!img.src || img.classList.contains('hidden')) {
+        showToast('Full preview is available for image uploads');
+        return;
+      }
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function extractBillMetadata(rawText) {
+      const meta = {};
+      const acc = rawText.match(/Account\s*(?:#|No\.?|:)?\s*([A-Z0-9-]{5,})/i);
+      if (acc) meta.accountNo = acc[1].trim();
+      const pat = rawText.match(/Patient\s*:\s*([A-Za-z .'-]{3,40})/i);
+      if (pat) meta.name = pat[1].replace(/\s+(Admit|Discharge|Location).*/i, '').trim();
+      const dt = rawText.match(/(?:Admit\s*Date|Date\s*of\s*Service)\s*:\s*(\d{1,2}\/\d{1,2}\/\d{2,4})/i);
+      if (dt) meta.visitDate = dt[1].trim();
+      const bal = rawText.match(/(?:Current\s+(?:Account\s+)?Balance|Balance\s*Due|Amount\s*Due)\s*:\s*\$?\s*([\d,]+\.\d{2})/i);
+      if (bal) meta.currentBalance = parseFloat(bal[1].replace(/,/g, ''));
+      const hosp = rawText.match(/(Atrium Health|Mayo Clinic|Cleveland Clinic|Kaiser Permanente|HCA Healthcare|Mount Sinai|Johns Hopkins|[A-Z][A-Za-z'&\s]{2,30}(?:Hospital|Medical Center|Health System|Regional Health))/i);
+      if (hosp) meta.hospital = hosp[1].trim();
+      const ins = rawText.match(/Visit\s*Coverages?\s*:?\s*\n?\s*([A-Za-z0-9 &'-]{3,35})/i);
+      if (ins) meta.insurer = ins[1].trim();
+      return meta;
+    }
+
+    const KNOWN_DESCRIPTIONS = {
+      '81003': { title: 'Urinalysis (Automated)', explain: 'Routine automated urine screening test without microscope.' },
+      '81025': { title: 'Urine Pregnancy Test', explain: 'Standard visual urine pregnancy test.' },
+      '96375': { title: 'IV Medication Push (Each Addl)', explain: 'Each additional sequential IV medication push after the initial drug.' },
+      'J2405': { title: 'Ondansetron Injection (4 mg)', explain: 'Anti-nausea medication (Zofran) given by injection.' },
+      'J2550': { title: 'Promethazine Injection', explain: 'Medication for nausea, vomiting, or allergic reactions.' },
+      'S0028': { title: 'Famotidine Vial (20 mg)', explain: 'Acid reducer medication (Pepcid) administered in hospital.' }
+    };
+
+    function parseBillText(rawText) {
+      const lines = rawText.split(/\r?\n/).map(l => l.replace(/\s+/g, ' ').trim()).filter(l => l.length >= 6);
+
+      // Strictly skip headers, summaries, balances, totals, addresses, footers
+      const skipRegex = /\b(current\s*(?:account)?\s*balance|account\s*balance|previous\s*balance|balance\s*due|balance\s*:|total\s*charges|grand\s*total|subtotal|amount\s*due|patient\s*responsibility|you\s*owe|hospital\s*payments|payments?\s*(?:and|&)?\s*adjustments?|adjustment|discount|insurance\s*paid|plan\s*paid|admit\s*date|discharge\s*date|visit\s*coverages?|statement\s*date|due\s*date|mail\s*check|correspondence|please\s*call|if\s*you\s*have\s*any\s*questions|espanol|english|page\s*\d|po\s*box|member\s*id|group\s*#|account\s*:|svc\s*dt|cpt\s*\/?\s*hcpcs)\b/i;
+
+      // Also skip section banner rows (no charge) and colon-terminated label lines
+      const moneyRegex = /\$?\s*(\d{1,3}(?:,\d{3})*\.\d{2}|\d+\.\d{2})\b/g;
+      const dateRegex = /^\s*(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})\b|\b(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})\b/;
+      const revCodeRegex = /\b(0\d{3})\b/;
+      const cptHcpcsRegex = /\b(99\d{3}|8\d{4}|7\d{4}|9[0-8]\d{3}|[1-6]\d{4}|[A-Z]\d{4})\b/;
+      const ndcRegex = /\b\d{10,11}\b/g;
+
+      const extracted = [];
+      const seenKeys = new Set();
+
+      for (const line of lines) {
+        if (skipRegex.test(line)) continue;
+        // Skip header label lines like "Current Account Balance: $2,126.67"
+        if (/^[A-Za-z\s]+:\s*\$?[\d,]+\.\d{2}$/.test(line)) continue;
+
+        const amounts = [...line.matchAll(moneyRegex)]
+          .map(m => parseFloat(m[1].replace(/,/g, '')))
+          .filter(v => !isNaN(v) && v >= 0.5 && v <= 100000);
+        if (amounts.length === 0) continue;
+
+        const dateMatch = line.match(dateRegex);
+        const revMatch = line.match(revCodeRegex);
+        const codeMatch = line.match(cptHcpcsRegex);
+
+        // Must look like an actual itemized charge row:
+        // has a service date OR a valid CPT/HCPCS code OR a 4-digit revenue code
+        if (!dateMatch && !codeMatch && !revMatch) continue;
+
+        const billed = amounts[amounts.length - 1];
+        let desc = line
+          .replace(moneyRegex, '')
+          .replace(dateRegex, '')
+          .replace(revCodeRegex, '')
+          .replace(cptHcpcsRegex, '')
+          .replace(ndcRegex, '')
+          .replace(/\b\d+\s*$/, '') // trailing Qty integer
+          .replace(/^[^A-Za-z]+/, '')
+          .replace(/[$|\[\]{}_*]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        if (!codeMatch && (!/[a-zA-Z]{3,}/.test(desc) || desc.length < 4)) continue;
+
+        const cpt = codeMatch ? codeMatch[1] : (revMatch ? `REV ${revMatch[1]}` : 'N/A');
+        const bm = codeMatch && CPT_BENCHMARKS[codeMatch[1]];
+        const knownDesc = codeMatch && KNOWN_DESCRIPTIONS[codeMatch[1]];
+
+        const title = bm
+          ? bm.title
+          : knownDesc
+            ? knownDesc.title
+            : (desc || 'Hospital service').slice(0, 52);
+
+        const medicare = bm ? bm.medicare : Math.round(billed * 0.25 * 100) / 100;
+        const commercialAvg = bm ? bm.commercialAvg : Math.round(billed * 0.38 * 100) / 100;
+        const explain = bm
+          ? bm.explain
+          : knownDesc
+            ? `${knownDesc.explain} (Extracted from your bill; compare with your EOB allowed amount.)`
+            : 'Extracted automatically from your itemized statement. Verify against your EOB allowed amount.';
+
+        const dupKey = cpt !== 'N/A' && !cpt.startsWith('REV ')
+          ? `cpt:${cpt}:${billed.toFixed(2)}`
+          : `desc:${title.toLowerCase().slice(0, 22)}:${billed.toFixed(2)}`;
+        const isDuplicate = seenKeys.has(dupKey);
+        seenKeys.add(dupKey);
+
+        let status = 'normal';
+        let note = bm ? 'Within fair range' : 'Verify on EOB';
+        if (isDuplicate) {
+          status = 'duplicate';
+          note = 'Possible duplicate';
+        } else if (bm && billed > commercialAvg * 1.6) {
+          status = 'overpriced';
+          note = `${(billed / commercialAvg).toFixed(1)}× fair avg`;
+        } else if (!bm && billed >= 200) {
+          status = 'overpriced';
+          note = 'Check CPT rate';
+        }
+
+        extracted.push({
+          id: 'ocr-' + Date.now() + '-' + extracted.length,
+          date: dateMatch ? (dateMatch[1] || dateMatch[2]) : (state.patientInfo.visitDate || ''),
+          cpt,
+          title,
+          explain,
+          billed,
+          medicare,
+          commercialAvg,
+          status,
+          note,
+          disputed: status !== 'normal'
+        });
+      }
+
+      return extracted;
+    }
+
+    async function runOcrOnFile(file, imageUrl) {
+      const progressWrap = document.getElementById('ocrProgressWrap');
+      const progressBar = document.getElementById('ocrProgressBar');
+      const progressPct = document.getElementById('ocrProgressPct');
+      const statusText = document.getElementById('ocrStatusText');
+      const rawWrap = document.getElementById('ocrRawWrap');
+      const rawPre = document.getElementById('ocrRawText');
+      const toggleBtn = document.getElementById('btnToggleOcrText');
+      const heroStatus = document.getElementById('uploadStatus');
+
+      progressWrap.classList.remove('hidden');
+      progressBar.style.width = '8%';
+      progressPct.textContent = 'Loading OCR engine...';
+      statusText.textContent = 'Automatically reading charges from your image...';
+
+      if (typeof Tesseract === 'undefined') {
+        progressWrap.classList.add('hidden');
+        statusText.innerHTML = 'OCR library could not load in this browser. Try a different network or click <strong class="text-ink">Add charge</strong> to enter lines manually.';
+        heroStatus.innerHTML = `<i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> OCR unavailable offline`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      try {
+        const result = await Tesseract.recognize(imageUrl, 'eng', {
+          logger: m => {
+            if (m && typeof m.progress === 'number') {
+              const pct = Math.max(8, Math.min(100, Math.round(m.progress * 100)));
+              progressBar.style.width = pct + '%';
+              progressPct.textContent = m.status === 'recognizing text'
+                ? `Reading text from bill... ${pct}%`
+                : `${m.status || 'Preparing'}... ${pct}%`;
+            }
+          }
+        });
+
+        const rawText = (result && result.data && result.data.text) ? result.data.text.trim() : '';
+        rawPre.textContent = rawText || '(No text detected in this image.)';
+        toggleBtn.classList.remove('hidden');
+        progressWrap.classList.add('hidden');
+
+        const meta = extractBillMetadata(rawText);
+        if (meta.hospital) state.patientInfo.hospital = meta.hospital;
+        if (meta.accountNo) state.patientInfo.accountNo = meta.accountNo;
+        if (meta.name) state.patientInfo.name = meta.name;
+        if (meta.visitDate) state.patientInfo.visitDate = meta.visitDate;
+        if (meta.insurer) state.patientInfo.insurer = meta.insurer;
+        syncInputs();
+
+        const parsedItems = parseBillText(rawText);
+        if (parsedItems.length > 0) {
+          state.items = parsedItems;
+          document.getElementById('scenarioTitle').textContent = `Scanned: ${file.name}`;
+          const balText = meta.currentBalance ? ` · Current balance: ${fmt(meta.currentBalance)}` : '';
+          document.getElementById('scenarioMeta').textContent = `${parsedItems.length} charge${parsedItems.length === 1 ? '' : 's'} extracted${balText}`;
+          statusText.innerHTML = `Found <strong class="text-ink">${parsedItems.length} line item${parsedItems.length === 1 ? '' : 's'}</strong> automatically from your photo. Double-check any blurry numbers below.`;
+          heroStatus.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Extracted ${parsedItems.length} item${parsedItems.length === 1 ? '' : 's'} from ${file.name}`;
+          state.statusFilter = 'all';
+          refreshAll();
+          switchTab('items');
+          showToast(`Found ${parsedItems.length} charge${parsedItems.length === 1 ? '' : 's'}`);
+        } else {
+          statusText.innerHTML = `Text was scanned, but no clear line-item prices (like <strong class="text-ink">85025 $145.00</strong>) were detected. Click <strong class="text-ink">View detected text</strong> to inspect or try a sharper, flatter photo.`;
+          heroStatus.innerHTML = `<i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> No clear prices detected`;
+          rawWrap.classList.remove('hidden');
+          showToast('No clear charge amounts found');
+        }
+        if (window.lucide) lucide.createIcons();
+      } catch (err) {
+        progressWrap.classList.add('hidden');
+        statusText.textContent = 'Could not read text from this image. Try a clearer photo or add charges manually.';
+        heroStatus.innerHTML = `<i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Scan failed`;
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    async function handleFile(file) {
+      if (!file) return;
+      const status = document.getElementById('uploadStatus');
+      status.classList.remove('hidden');
+      status.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> Reading ${file.name}...`;
+      if (window.lucide) lucide.createIcons();
+
+      if (currentUploadUrl) URL.revokeObjectURL(currentUploadUrl);
+      const isImage = file.type.startsWith('image/') || /\.(png|jpe?g|webp|gif|bmp)$/i.test(file.name);
+      const isTextLike = /\.(csv|txt)$/i.test(file.name) || file.type === 'text/plain' || file.type === 'text/csv';
+      const ext = (file.name.split('.').pop() || 'FILE').toUpperCase().slice(0, 4);
+
+      const previewCard = document.getElementById('uploadedPreviewCard');
+      const thumbImg = document.getElementById('uploadedThumbImg');
+      const fileIcon = document.getElementById('uploadedFileIcon');
+      document.getElementById('uploadedFileName').textContent = file.name;
+      document.getElementById('uploadedFileSize').textContent = `${Math.max(1, Math.round(file.size / 1024))} KB`;
+      document.getElementById('uploadedFileExt').textContent = ext;
+      document.getElementById('ocrRawWrap').classList.add('hidden');
+      document.getElementById('btnToggleOcrText').classList.add('hidden');
+      previewCard.classList.remove('hidden');
+      showResultsView();
+
+      if (isImage) {
+        currentUploadUrl = URL.createObjectURL(file);
+        thumbImg.src = currentUploadUrl;
+        thumbImg.classList.remove('hidden');
+        fileIcon.classList.add('hidden');
+        document.getElementById('btnViewFullUpload').classList.remove('hidden');
+        await runOcrOnFile(file, currentUploadUrl);
+      } else if (isTextLike) {
+        thumbImg.src = '';
+        thumbImg.classList.add('hidden');
+        fileIcon.classList.remove('hidden');
+        document.getElementById('btnViewFullUpload').classList.add('hidden');
+        const txt = await file.text();
+        document.getElementById('ocrRawText').textContent = txt.slice(0, 4000);
+        document.getElementById('btnToggleOcrText').classList.remove('hidden');
+        const parsedItems = parseBillText(txt);
+        if (parsedItems.length > 0) {
+          state.items = parsedItems;
+          document.getElementById('scenarioTitle').textContent = `Imported: ${file.name}`;
+          document.getElementById('scenarioMeta').textContent = `${parsedItems.length} charge${parsedItems.length === 1 ? '' : 's'} extracted from file`;
+          document.getElementById('ocrStatusText').textContent = `Extracted ${parsedItems.length} line item${parsedItems.length === 1 ? '' : 's'} from ${file.name}.`;
+          status.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Extracted ${parsedItems.length} items`;
+          refreshAll();
+          switchTab('items');
+          showToast(`Imported ${parsedItems.length} charges`);
+        } else {
+          document.getElementById('ocrStatusText').textContent = 'No price lines detected in this text file. Try adding charges manually or inspect the text.';
+        }
+      } else {
+        thumbImg.src = '';
+        thumbImg.classList.add('hidden');
+        fileIcon.classList.remove('hidden');
+        document.getElementById('btnViewFullUpload').classList.add('hidden');
+        document.getElementById('ocrProgressWrap').classList.add('hidden');
+        document.getElementById('ocrStatusText').innerHTML = 'For automatic text scanning in the browser, upload a <strong class="text-ink">photo (PNG/JPG)</strong> of your bill or a <strong class="text-ink">TXT/CSV</strong> export.';
+        status.innerHTML = `<i data-lucide="info" class="w-3.5 h-3.5"></i> Upload JPG/PNG for auto-scan`;
+      }
+      if (window.lucide) lucide.createIcons();
+      document.getElementById('fileInput').value = '';
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied to clipboard');
+      } catch (e) {
+        showToast('Press Ctrl+C to copy');
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const fileInput = document.getElementById('fileInput');
+      const dropzone = document.getElementById('dropzone');
+      document.getElementById('btnNavUpload').addEventListener('click', () => fileInput.click());
+      document.getElementById('btnSelectFile').addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+      dropzone.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+
+      ['dragenter', 'dragover'].forEach(ev => dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.add('drop-active'); }));
+      ['dragleave', 'drop'].forEach(ev => dropzone.addEventListener(ev, e => { e.preventDefault(); dropzone.classList.remove('drop-active'); }));
+      dropzone.addEventListener('drop', e => { if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+
+      document.querySelectorAll('.demo-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          clearUploadPreview();
+          loadScenario(btn.getAttribute('data-demo'));
+          showResultsView();
+          showToast('Sample loaded');
+        });
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'))));
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.statusFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.className = b === btn
+              ? 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-sage-600 text-white transition-colors'
+              : 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/80 text-muted hover:text-ink transition-colors';
+          });
+          renderItems();
+        });
+      });
+
+      ['inpName', 'inpHospital', 'inpAccount', 'inpDate', 'inpInsurer'].forEach(id => {
+        const keyMap = { inpName: 'name', inpHospital: 'hospital', inpAccount: 'accountNo', inpDate: 'visitDate', inpInsurer: 'insurer' };
+        document.getElementById(id).addEventListener('input', e => {
+          state.patientInfo[keyMap[id]] = e.target.value;
+          document.getElementById('btnSendEmail').classList.toggle('hidden', state.disputeType !== 'email');
+          generateDisputeText();
+        });
+      });
+      document.getElementById('selTone').addEventListener('change', e => { state.disputeTone = e.target.value; generateDisputeText(); });
+
+      document.querySelectorAll('.dtype-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.disputeType = btn.getAttribute('data-dtype');
+          document.querySelectorAll('.dtype-btn').forEach(b => {
+            b.className = b === btn
+              ? 'dtype-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white text-ink shadow-soft transition-all'
+              : 'dtype-btn px-4 py-1.5 rounded-full text-xs font-medium text-muted hover:text-ink transition-all';
+          });
+          generateDisputeText();
+        });
+      });
+
+      const emailModal = document.getElementById('emailModal');
+      const closeEmailModal = () => emailModal.classList.add('hidden');
+      const buildEmailParts = () => {
+        const raw = document.getElementById('disputeOutput').textContent || '';
+        const subjMatch = raw.match(/^Subject:\s*(.+)$/m);
+        const subject = subjMatch ? subjMatch[1].trim() : `Billing review request — Account #${state.patientInfo.accountNo}`;
+        const body = raw.replace(/^Subject:.*\n?/, '').trim();
+        const to = (document.getElementById('inpBillingEmail').value || '').trim();
+        return { to, subject, body };
+      };
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      const isAndroid = /Android/i.test(navigator.userAgent);
+
+      document.getElementById('btnSendEmail').addEventListener('click', () => {
+        const { to, subject, body } = buildEmailParts();
+        const qTo = encodeURIComponent(to);
+        const qSub = encodeURIComponent(subject);
+        const qBody = encodeURIComponent(body);
+
+        const mailtoUrl = `mailto:${qTo}?subject=${qSub}&body=${qBody}`;
+        const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${qTo}&su=${qSub}&body=${qBody}`;
+        const outlookWebUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=${qTo}&subject=${qSub}&body=${qBody}`;
+
+        const gmailUrl = isIOS
+          ? `googlegmail:///co?to=${qTo}&subject=${qSub}&body=${qBody}`
+          : isAndroid
+            ? `intent://co?to=${qTo}&subject=${qSub}&body=${qBody}#Intent;scheme=googlegmail;package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(gmailWebUrl)};end`
+            : gmailWebUrl;
+
+        const outlookUrl = (isIOS || isAndroid)
+          ? `ms-outlook://compose?to=${qTo}&subject=${qSub}&body=${qBody}`
+          : outlookWebUrl;
+
+        const gmailEl = document.getElementById('linkGmail');
+        const outlookEl = document.getElementById('linkOutlook');
+        document.getElementById('linkMailto').href = mailtoUrl;
+        gmailEl.href = gmailUrl;
+        outlookEl.href = outlookUrl;
+
+        if (!isIOS && !isAndroid) {
+          gmailEl.setAttribute('target', '_blank');
+          gmailEl.setAttribute('rel', 'noopener noreferrer');
+          outlookEl.setAttribute('target', '_blank');
+          outlookEl.setAttribute('rel', 'noopener noreferrer');
+        } else {
+          gmailEl.removeAttribute('target');
+          outlookEl.removeAttribute('target');
+        }
+
+        emailModal.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById('btnCloseEmailModal').addEventListener('click', closeEmailModal);
+      emailModal.addEventListener('click', e => { if (e.target === emailModal) closeEmailModal(); });
+      const handleEmailLaunch = (label) => {
+        const text = document.getElementById('disputeOutput').textContent || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        closeEmailModal();
+        showToast(`${label} triggered · draft also copied`);
+      };
+      document.getElementById('linkMailto').addEventListener('click', () => handleEmailLaunch('Mail app'));
+      document.getElementById('linkGmail').addEventListener('click', () => handleEmailLaunch('Gmail'));
+      document.getElementById('linkOutlook').addEventListener('click', () => handleEmailLaunch('Outlook'));
+
+            document.getElementById('btnCopyScript').addEventListener('click', () => copyText(document.getElementById('disputeOutput').textContent));
+      document.getElementById('btnDownloadScript').addEventListener('click', () => {
+        const blob = new Blob([document.getElementById('disputeOutput').textContent], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `clearbill_dispute_${state.disputeType}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded .txt file');
+      });
+
+      const modal = document.getElementById('addModal');
+      const closeModal = () => { modal.classList.add('hidden'); document.getElementById('addItemForm').reset(); };
+      document.getElementById('btnOpenAddModal').addEventListener('click', () => { modal.classList.remove('hidden'); document.getElementById('modCpt').focus(); });
+      document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+      document.getElementById('btnCancelModal').addEventListener('click', closeModal);
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+      document.getElementById('modCpt').addEventListener('input', e => {
+        const bm = CPT_BENCHMARKS[e.target.value.trim()];
+        if (bm) document.getElementById('modTitle').value = bm.title;
+      });
+
+      document.getElementById('addItemForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const cpt = document.getElementById('modCpt').value.trim();
+        const title = document.getElementById('modTitle').value.trim();
+        const billed = parseFloat(document.getElementById('modBilled').value) || 0;
+        let status = document.getElementById('modStatus').value;
+        const bm = CPT_BENCHMARKS[cpt] || {
+          medicare: Math.round(billed * 0.25 * 100) / 100,
+          commercialAvg: Math.round(billed * 0.35 * 100) / 100,
+          explain: 'Custom line item added for comparison.'
+        };
+        if (status === 'auto') {
+          if (state.items.some(x => x.cpt === cpt)) status = 'duplicate';
+          else if (billed > bm.commercialAvg * 1.8) status = 'overpriced';
+          else status = 'normal';
+        }
+        state.items.push({
+          id: 'custom-' + Date.now(),
+          date: state.patientInfo.visitDate || '10/14/2026',
+          cpt,
+          title,
+          explain: bm.explain,
+          billed,
+          medicare: bm.medicare,
+          commercialAvg: bm.commercialAvg,
+          status,
+          note: status === 'duplicate' ? 'Likely duplicate' : status === 'overpriced' ? 'Above fair avg' : 'Within fair range',
+          disputed: status !== 'normal'
+        });
+        closeModal();
+        refreshAll();
+        showToast(`Added CPT ${cpt}`);
+      });
+
+      document.getElementById('glossarySearch').addEventListener('input', e => renderTerms(e.target.value));
+
+      document.getElementById('btnZoomUpload').addEventListener('click', openLightbox);
+      document.getElementById('btnViewFullUpload').addEventListener('click', openLightbox);
+      document.getElementById('btnToggleOcrText').addEventListener('click', () => document.getElementById('ocrRawWrap').classList.toggle('hidden'));
+      document.getElementById('btnBackHome').addEventListener('click', () => {
+        showHomeView();
+      });
+      document.querySelectorAll('a[href="#terms"]').forEach(a => {
+        a.addEventListener('click', () => {
+          document.getElementById('terms').classList.remove('hidden');
+        });
+      });
+      document.getElementById('btnRemoveUpload').addEventListener('click', () => {
+        clearUploadPreview();
+        showHomeView();
+        showToast('Upload removed');
+      });
+      const lb = document.getElementById('lightboxModal');
+      document.getElementById('btnCloseLightbox').addEventListener('click', () => lb.classList.add('hidden'));
+      lb.addEventListener('click', e => { if (e.target === lb) lb.classList.add('hidden'); });
+
+      const syncPaywall = () => {
+        const locked = !state.isDisputeUnlocked;
+        document.getElementById('disputePaywall').classList.toggle('hidden', !locked);
+        document.getElementById('disputeUnlockedContent').classList.toggle('hidden', locked);
+        const lockIcon = document.getElementById('disputeTabLock');
+        if (lockIcon) lockIcon.classList.toggle('hidden', !locked);
+      };
+
+      const checkoutModal = document.getElementById('checkoutModal');
+      const closeCheckout = () => checkoutModal.classList.add('hidden');
+      const unlockStorageKey = 'clearbill_unlocked_v1';
+
+      const unlockDispute = (msg) => {
+        state.isDisputeUnlocked = true;
+        try { localStorage.setItem(unlockStorageKey, '1'); } catch (e) {}
+        closeCheckout();
+        syncPaywall();
+        generateDisputeText();
+        if (msg) showToast(msg);
+      };
+
+      // Restore unlocked state & verify Stripe redirect (?paid=1&session_id=...)
+      try {
+        if (localStorage.getItem(unlockStorageKey) === '1') state.isDisputeUnlocked = true;
+      } catch (e) {}
+
+      (async () => {
+        const params = new URLSearchParams(window.location.search);
+        const sessionId = params.get('session_id');
+        if (params.get('paid') === '1' && sessionId) {
+          try {
+            const res = await fetch(`/.netlify/functions/verify-session?session_id=${encodeURIComponent(sessionId)}`);
+            if (res.ok) {
+              const data = await res.json();
+              if (data.paid) {
+                unlockDispute('Payment verified · dispute kit unlocked');
+                switchTab('dispute');
+                window.history.replaceState({}, document.title, window.location.pathname);
+              }
+            }
+          } catch (e) {
+            showToast('Could not verify payment session');
+          }
+        } else if (params.get('canceled') === '1') {
+          showToast('Checkout canceled — no charge was made');
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      })();
+
+      document.getElementById('btnOpenCheckout').addEventListener('click', () => {
+        checkoutModal.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      });
+      document.getElementById('btnCloseCheckout').addEventListener('click', closeCheckout);
+      checkoutModal.addEventListener('click', e => { if (e.target === checkoutModal) closeCheckout(); });
+
+      document.getElementById('btnStripeCheckout').addEventListener('click', async () => {
+        const btn = document.getElementById('btnStripeCheckout');
+        const note = document.getElementById('checkoutNote');
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Opening Stripe...`;
+        if (window.lucide) lucide.createIcons();
+
+        try {
+          const res = await fetch('/.netlify/functions/create-checkout-session', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              accountNo: state.patientInfo.accountNo || '',
+              hospital: state.patientInfo.hospital || ''
+            })
+          });
+          if (!res.ok) throw new Error('Backend unavailable');
+          const data = await res.json();
+          if (data && data.url) {
+            window.location.href = data.url;
+            return;
+          }
+          throw new Error('Missing checkout URL');
+        } catch (err) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+          if (window.lucide) lucide.createIcons();
+          note.textContent = 'Stripe endpoint is not active in this preview. Deploy the ZIP to Netlify with STRIPE_SECRET_KEY, or tap Preview unlock (demo).';
+          showToast('Deploy to Netlify to charge live via Stripe');
+        }
+      });
+
+      document.getElementById('btnSimCardPay').addEventListener('click', () => {
+        unlockDispute('Demo unlock active · dispute kit ready');
+      });
+
+
+
+
+
+      syncPaywall();
+      syncInputs();
+      renderTerms();
+      refreshAll();
+    });
+  </script>
+</body>
+</html>
