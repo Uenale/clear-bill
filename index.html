@@ -1645,7 +1645,7 @@
             }
             const mean = sum / Math.max(1, count);
             const variance = (sumSq / Math.max(1, count)) - mean * mean;
-            resolve({ width: img.width, height: img.height, variance, isBlurry: variance < 110 || img.width < 600 });
+            resolve({ width: img.width, height: img.height, variance, isBlurry: variance < 55 || img.width < 420 });
           } catch (e) {
             resolve({ width: img.width, height: img.height, variance: 999, isBlurry: false });
           }
@@ -1730,7 +1730,7 @@
         const sharp = await checkImageSharpness(imageUrl);
         if (sharp.isBlurry) {
           showBlurWarning(
-            sharp.width < 600
+            sharp.width < 420
               ? 'This image resolution is quite low — some numbers may be misread. Try uploading a sharper photo or original PDF.'
               : 'This photo looks a bit blurry — some numbers may be misread. For best accuracy, retake flat on a table in good light.'
           );
@@ -1749,7 +1749,7 @@
 
         const rawText = (result && result.data && result.data.text) ? result.data.text.trim() : '';
         const confidence = (result && result.data && typeof result.data.confidence === 'number') ? Math.round(result.data.confidence) : 100;
-        if (confidence < 68) {
+        if (confidence < 38) {
           showBlurWarning(`Low readability detected (${confidence}% confidence) — please retake a clearer, well-lit photo and double-check every dollar amount.`);
         }
         rawPre.textContent = rawText || '(No text detected in this image.)';
@@ -1921,7 +1921,7 @@
                 }
               }
               progressWrap.classList.add('hidden');
-              if (lowestConf < 68) {
+              if (lowestConf < 38) {
                 showBlurWarning(`Low readability detected (${lowestConf}% confidence) on scanned PDF — double-check every dollar amount.`);
               }
               applyParsedText(mergedOcr.trim(), file.name, `OCR (${ocrPages} page${ocrPages === 1 ? '' : 's'})`);
