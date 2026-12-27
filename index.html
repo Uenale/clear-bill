@@ -1542,8 +1542,9 @@
               hospital: state.patientInfo.hospital || ''
             })
           });
-          if (!res.ok) throw new Error('Backend unavailable');
-          const data = await res.json();
+          let data = {};
+          try { data = await res.json(); } catch (e) {}
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
           if (data && data.url) {
             window.location.href = data.url;
             return;
@@ -1553,8 +1554,8 @@
           btn.disabled = false;
           btn.innerHTML = origHtml;
           if (window.lucide) lucide.createIcons();
-          note.textContent = 'Could not reach Stripe Checkout. Make sure the site is deployed via GitHub with STRIPE_SECRET_KEY set in Netlify.';
-          showToast('Deploy to Netlify to charge live via Stripe');
+          note.textContent = `Stripe error: ${err.message || 'Could not reach server'}`;
+          showToast('Checkout could not start');
         }
       });
 
